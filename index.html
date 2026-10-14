@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>메리캐리마스 스튜디오</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&family=Gowun+Dodum&display=swap">
+<meta name="description" content="KARYMARKET 크리스마스 캠페인: 사진과 몇 가지 선택만으로 ChatGPT에 붙여넣을 맞춤 프롬프트를 만들어요.">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<style>
+/* Layout: one narrow column read like a stack of gift tags — characters, concept tags, the form, then the prompt to copy */
+:root{
+  --paper:#F4F6F2;
+  --card:#FFFFFF;
+  --ink:#1B2922;
+  --muted:#58675F;
+  --line:#D5DCD6;
+  --pine:#1F5640;
+  --pine-soft:#E2EDE6;
+  --berry:#B4233A;
+  --berry-soft:#F7E3E6;
+  --gold:#9A7128;
+  --warn-bg:#FFF4DA;
+  --warn-fg:#6B4A00;
+  --on-accent:#FFFFFF;
+  --f-display:"Hahmlet","Nanum Myeongjo","AppleMyungjo",serif;
+  --f-body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#111813; --card:#18221C; --ink:#EDF1EC; --muted:#9DAAA2; --line:#2B3830;
+    --pine:#78C29C; --pine-soft:#1E3127; --berry:#FF7083; --berry-soft:#3A1E24; --gold:#D8B066;
+    --warn-bg:#3A2F12; --warn-fg:#F5D98F; --on-accent:#22090E; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#111813; --card:#18221C; --ink:#EDF1EC; --muted:#9DAAA2; --line:#2B3830;
+  --pine:#78C29C; --pine-soft:#1E3127; --berry:#FF7083; --berry-soft:#3A1E24; --gold:#D8B066;
+  --warn-bg:#3A2F12; --warn-fg:#F5D98F; --on-accent:#22090E; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%}
+.wrap{max-width:600px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 56px;display:flex;flex-direction:column;gap:40px}
+.ribbon{height:10px;background:linear-gradient(var(--berry),var(--berry)) top/100% 6px no-repeat,linear-gradient(var(--gold),var(--gold)) 0 7px/100% 1px no-repeat}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.3}
+h1{font-size:clamp(1.9rem,7vw,2.5rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.35rem;font-weight:700}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0}
+.eyebrow{font-family:var(--f-display);font-size:.75rem;letter-spacing:.14em;color:var(--berry);font-weight:500}
+.muted{color:var(--muted)}
+.small{font-size:.875rem}
+section{display:flex;flex-direction:column;gap:16px}
+.sec-head{display:flex;flex-direction:column;gap:4px}
+.step-no{font-family:var(--f-display);font-size:.8rem;color:var(--pine);letter-spacing:.06em;font-weight:500}
+
+/* hero */
+.hero{padding-top:28px;display:flex;flex-direction:column;gap:14px}
+.lede{font-size:1.02rem;color:var(--muted);max-width:34em}
+.flow{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.flow li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.82rem;line-height:1.45;display:flex;flex-direction:column;gap:2px;min-width:0}
+.flow b{font-family:var(--f-display);color:var(--berry);font-size:1rem}
+
+/* characters */
+.chars{display:flex;flex-direction:column}
+.char{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.char img{width:100%;height:auto;border-radius:10px;max-width:100%;display:block}
+.char .ph{width:100%;aspect-ratio:1/1;border-radius:10px;background:var(--pine-soft);max-width:100%}
+.char .ph{display:flex;align-items:center;justify-content:center;text-align:center;color:var(--pine);font-size:.82rem;padding:12px;border:1.5px dashed var(--pine)}
+.char figcaption{display:flex;flex-direction:column;gap:6px}
+.char figcaption b{font-family:var(--f-display);font-size:.95rem}
+.note{font-size:.85rem;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+
+/* concept tags */
+.tags{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tag{position:relative;text-align:left;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:6px 16px 16px 16px;padding:16px 14px 14px 30px;display:flex;flex-direction:column;gap:6px;cursor:pointer;min-width:0;transition:border-color .15s, transform .15s}
+.tag::before{content:"";position:absolute;left:11px;top:19px;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper)}
+.tag:hover{border-color:var(--pine)}
+.tag[aria-pressed="true"]{border-color:var(--pine);background:var(--pine-soft)}
+.tag[aria-pressed="true"]::before{background:var(--berry);border-color:var(--berry)}
+.tag .meta{display:flex;gap:6px;align-items:center;font-size:.75rem;color:var(--muted)}
+.pill{display:inline-block;font-size:.72rem;padding:1px 8px;border-radius:99px;background:var(--berry-soft);color:var(--berry);font-weight:700;letter-spacing:.02em}
+.pill.video{background:var(--pine);color:var(--card)}
+.tag strong{font-family:var(--f-display);font-size:1.02rem;line-height:1.35}
+.tag span.lead{font-size:.82rem;color:var(--muted);line-height:1.5}
+
+/* form */
+.form{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 16px;display:flex;flex-direction:column;gap:22px}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field>label,.field>.lbl{font-family:var(--f-display);font-weight:500;font-size:.98rem}
+.help{font-size:.82rem;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{padding:7px 13px;border:1.5px solid var(--line);border-radius:99px;font-size:.9rem;cursor:pointer;background:var(--card);line-height:1.3}
+.chips input:checked+label{border-color:var(--pine);background:var(--pine);color:var(--card)}
+.chips input:focus-visible+label{outline:2px solid var(--berry);outline-offset:2px}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:7.5em;resize:vertical;line-height:1.6}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--pine)}
+.count{font-size:.78rem;color:var(--muted);align-self:flex-end;font-variant-numeric:tabular-nums}
+.count.over{color:var(--berry)}
+.sugg{display:flex;flex-wrap:wrap;gap:6px}
+.sugg button{font:inherit;font-size:.8rem;color:var(--pine);background:var(--pine-soft);border:0;border-radius:8px;padding:5px 10px;cursor:pointer}
+.styles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.styles.list{grid-template-columns:1fr}
+.styles.list label{flex-direction:row;align-items:center;gap:12px}
+.styles.list label>span:last-child{display:flex;flex-direction:column;gap:2px;min-width:0}
+.styles input{position:absolute;opacity:0;pointer-events:none}
+.styles label{display:flex;flex-direction:column;gap:6px;padding:12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;height:100%;min-width:0}
+.styles input:checked+label{border-color:var(--pine);background:var(--pine-soft)}
+.styles input:focus-visible+label{outline:2px solid var(--berry);outline-offset:2px}
+.sw{display:flex;gap:4px}
+.sw i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+.styles b{font-family:var(--f-display);font-size:.95rem;display:block}
+.styles small{font-size:.78rem;color:var(--muted);line-height:1.45;display:block}
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:5.5em 1fr auto;gap:6px;align-items:center}
+.row input{padding:9px 10px}
+.icon-btn{font:inherit;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer;font-size:1.1rem;line-height:1}
+.add-btn{align-self:flex-start;font:inherit;font-size:.88rem;color:var(--pine);background:none;border:1.5px dashed var(--pine);border-radius:10px;padding:7px 14px;cursor:pointer}
+.warn{font-size:.84rem;background:var(--warn-bg);color:var(--warn-fg);border-radius:8px;padding:8px 10px}
+
+/* result */
+.uploads{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:up}
+.uploads li{counter-increment:up;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.92rem}
+.uploads li::before{content:counter(up);font-family:var(--f-display);font-weight:700;width:26px;height:26px;border-radius:50%;background:var(--berry);color:var(--card);display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.uploads small{display:block;color:var(--muted);font-size:.8rem}
+.pblock{display:flex;flex-direction:column;gap:10px}
+.pblock-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.pblock-head>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.prompt{margin:0;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font-family:var(--f-body);font-size:.9rem;line-height:1.7;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--pine);border-radius:10px;padding:14px;max-height:24em;overflow:auto;user-select:text;-webkit-user-select:text}
+.copy{font:inherit;font-family:var(--f-display);font-weight:700;font-size:.95rem;color:var(--on-accent);background:var(--berry);border:0;border-radius:99px;padding:11px 20px;cursor:pointer;white-space:nowrap}
+.copy:focus-visible,.copy-sm:focus-visible,.tag:focus-visible,.icon-btn:focus-visible,.add-btn:focus-visible,.sugg button:focus-visible{outline:2px solid var(--pine);outline-offset:2px}
+.copy-sm{font:inherit;font-size:.8rem;color:var(--berry);background:var(--berry-soft);border:0;border-radius:99px;padding:5px 12px;cursor:pointer;white-space:nowrap}
+.how{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px;font-size:.92rem}
+.flow-guide{gap:18px}
+.credit{background:var(--pine-soft);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.credit b{font-family:var(--f-display);color:var(--pine);font-size:1rem}
+.credit p{font-size:.92rem}
+.credit ul{margin:0;padding-left:1.1em;font-size:.84rem;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+.fg{display:flex;flex-direction:column;gap:8px}
+.fg h4{margin:0;font-family:var(--f-display);font-size:.95rem;font-weight:700;color:var(--berry)}
+.ext{align-self:flex-start;font-family:var(--f-display);font-weight:700;font-size:.92rem;color:var(--pine);border:1.5px solid var(--pine);border-radius:99px;padding:8px 16px;text-decoration:none}
+.ext:focus-visible{outline:2px solid var(--berry);outline-offset:2px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:12px}
+.share{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.share code{font-family:var(--f-body);font-size:.95rem;color:var(--pine)}
+.divider{border:0;border-top:1px dashed var(--line);margin:0}
+footer{font-size:.8rem;color:var(--muted);display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:18px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:99px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100% - 32px);text-align:center;z-index:10}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:380px){.tags,.styles{grid-template-columns:1fr}.flow{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<!-- GA4: 공식몰 GA4 태그(gtag.js)를 여기에 넣으면 concept_select, prompt_copy, hashtag_copy 이벤트가 기록됩니다 -->
+</head>
+<body>
+<div class="ribbon" aria-hidden="true"></div>
+<main class="wrap">
+  <header class="hero">
+    <p class="eyebrow">KARYMARKET · CHRISTMAS 2026</p>
+    <h1>메리캐리마스 스튜디오</h1>
+    <p class="lede">우리집 사진, 가족 사진에 캐리 산타를 초대해 보세요. 몇 가지만 고르면 ChatGPT에 그대로 붙여넣을 맞춤 프롬프트를 만들어 드려요.</p>
+    <ol class="flow">
+      <li><b>1</b>캐릭터 이미지 저장</li>
+      <li><b>2</b>만들 것 고르고 내용 입력</li>
+      <li><b>3</b>프롬프트 복사해서 ChatGPT에 붙여넣기</li>
+    </ol>
+  </header>
+
+  <section id="characters" aria-labelledby="h-chars">
+    <div class="sec-head">
+      <p class="step-no">STEP 1</p>
+      <h2 id="h-chars">캐릭터 이미지를 먼저 저장해 주세요</h2>
+      <p class="muted small">‘이미지 저장하기’를 누르거나, 이미지를 길게 눌러 사진첩에 저장해요. 저장이 안 되면 오른쪽 위 ⋯ 메뉴에서 ‘외부 브라우저로 열기’를 눌러 주세요.</p>
+    </div>
+    <div class="chars" id="chars"></div>
+  </section>
+
+  <section id="pick" aria-labelledby="h-pick">
+    <div class="sec-head">
+      <p class="step-no">STEP 2</p>
+      <h2 id="h-pick">무엇을 만들까요?</h2>
+    </div>
+    <div class="tags" id="tags"></div>
+  </section>
+
+  <section id="form-sec" aria-labelledby="h-form">
+    <div class="sec-head">
+      <h2 id="h-form"></h2>
+      <p class="muted small" id="form-lead"></p>
+    </div>
+    <form class="form" id="form" novalidate></form>
+  </section>
+
+  <section id="result" aria-labelledby="h-result">
+    <div class="sec-head">
+      <p class="step-no">STEP 3</p>
+      <h2 id="h-result">복사해서 ChatGPT에 붙여넣어요</h2>
+    </div>
+    <div id="out" style="display:flex;flex-direction:column;gap:28px"></div>
+  </section>
+
+  <footer>
+    <p>이 페이지는 사진을 받거나 저장하지 않아요. 사진은 여러분이 직접 ChatGPT 등 AI 서비스에 올리게 되니, 집 주소가 드러나는 창밖 풍경·택배 송장·이름표는 가리고 찍어 주세요.</p>
+    <p>AI가 만든 결과물은 매번 조금씩 달라요. 무료 버전은 하루에 만들 수 있는 횟수가 정해져 있어요.</p>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===== 운영 설정: 여기만 바꾸면 됩니다 ===== */
+const CONFIG = {
+  letterMax: 70,        // 2번 편지 본문 최대 글자 수
+  letterMaxLines: 4,    // 2번 편지 권장 최대 줄 수
+  cardMsgMax: 20,       // 3번 카드 한마디 최대 글자 수
+  cardMsgRows: 5,       // 3번 카드 한마디 최대 개수
+  hashtags: ['#메리캐리마스', '#캐리산타', '#캐리마켓'],
+  // 캐리 산타와 캐리 산타 요정이 함께 들어간 캐릭터 이미지 한 장 (index.html과 같은 폴더에 올려 주세요)
+  characterSheet: { name: '캐리 산타 & 캐리 산타 요정', src: 'kary-characters.jpg' }
+};
+/* ========================================= */
+
+const RATIOS = [{v:'4:5',l:'4:5 피드'},{v:'9:16',l:'9:16 스토리'},{v:'1:1',l:'1:1 정사각'}];
+const RATIO_TEXT = {'4:5':'세로 4:5 비율(인스타그램 피드용)','9:16':'세로 9:16 비율(스토리·릴스용)','1:1':'정사각형 1:1 비율'};
+const ORD = ['첫 번째','두 번째','세 번째'];
+
+const SPOTS_IN = [
+  {v:'서랍 속',en:'into the open drawer'},{v:'욕조 안',en:'inside the bathtub'},
+  {v:'책장 사이',en:'between the books on the bookshelf'},{v:'침대 밑',en:'under the bed'},
+  {v:'소파 쿠션 뒤',en:'behind the sofa cushion'},{v:'트리 아래',en:'under the Christmas tree'}
+];
+const SPOTS_OUT = [
+  {v:'벤치 아래',en:'under the bench'},{v:'나무 뒤',en:'behind the tree trunk'},
+  {v:'화단 속',en:'among the plants in the flower bed'},{v:'미끄럼틀 아래',en:'under the slide'}
+];
+
+const CONCEPTS = [
+  {id:'santa', name:'캐리 산타 목격', kind:'이미지', lead:'우리집에 캐리 산타가 선물을 두고 가는 순간', formLead:'우리집 사진 한 장에 캐리 산타가 선물을 내려놓는 장면을 합성해요.'},
+  {id:'letter', name:'캐리 산타의 편지', kind:'이미지', lead:'부모님 마음을 산타의 엽서로', formLead:'부모님이 쓴 말을 캐리 산타가 아이에게 보낸 엽서처럼 만들어요. 짧을수록 글자가 정확하게 나와요.'},
+  {id:'card', name:'크리스마스 카드 스튜디오', kind:'이미지', lead:'가족 사진을 네 가지 스타일 카드로', formLead:'가족 사진을 고른 스타일의 크리스마스 카드로 바꾸고, 가족끼리 한마디씩 담아요.'},
+  {id:'fairy', name:'메리캐리마스 요정 출몰', kind:'영상', lead:'선물 숨긴 곳에서 쉿! 하고 달아나는 요정', formLead:'ChatGPT로 선물을 숨긴 곳의 첫 장면 이미지를 만들고, Google Flow에서 그 이미지를 8~10초 영상으로 움직여요.'}
+];
+
+const FIELDS = {
+  santa: [
+    {id:'room', label:'어느 공간인가요?', type:'chips', def:'거실', options:['거실','아이 방','침실','현관','주방'], custom:{max:12, ph:'예) 다락방'}},
+    {id:'spot', label:'산타가 선물을 두는 자리', type:'text', max:20, def:'크리스마스트리 아래', ph:'예) 크리스마스트리 아래', suggest:['크리스마스트리 아래','소파 옆','침대 머리맡','창가','신발장 앞'], help:'찍은 사진 속에 실제로 보이는 자리를 적어 주세요.'},
+    {id:'gift', label:'선물 개수', type:'chips', def:'2개', options:['1개','2개','3개']},
+    {id:'mood', label:'분위기', type:'chips', def:'night', options:[{v:'night',l:'한밤중 몰래'},{v:'dawn',l:'크리스마스 새벽'},{v:'asis',l:'사진 밝기 그대로'}]},
+    {id:'scene', label:'장면 연출', type:'chips', def:'witness', options:[{v:'witness',l:'몰래 찍힌 목격샷',hint:'아이가 몰래 찍은 듯한 사진이에요. 산타는 카메라를 눈치채지 못해요.'},{v:'shh',l:'쉿! 하는 산타',hint:'산타가 카메라를 돌아보며 쉿! 하는 장면이에요.'}]},
+    {id:'look', label:'캐리 산타 표현', type:'chips', def:'illust', options:[{v:'illust',l:'그림체 그대로'},{v:'real',l:'실제처럼 실감 나게'}]},
+    {id:'ratio', label:'이미지 비율', type:'chips', def:'4:5', options:RATIOS}
+  ],
+  letter: [
+    {id:'to', label:'받는 아이', type:'text', max:15, def:'사랑하는 서윤이에게', ph:'예) 사랑하는 서윤이에게', help:'엽서 맨 위에 들어가요.'},
+    {id:'body', label:'편지 내용', type:'textarea', max:CONFIG.letterMax, maxLines:CONFIG.letterMaxLines,
+      def:'올해 동생을 잘 챙겨준 거\n산타 할아버지가 다 봤단다.\n내년에도 지금처럼 환하게 웃어 주렴!',
+      ph:'우리 아이에게 하고 싶은 말을 써 주세요.',
+      append:['밥 잘 먹고 씩씩하게 지낸 거 다 알고 있단다.','올해도 착한 마음 고마워.','산타 할아버지가 늘 응원할게!'],
+      help:'예시 문장이에요. 우리 아이에게 맞게 바꿔 주세요. '+CONFIG.letterMax+'자, '+CONFIG.letterMaxLines+'줄 이내로 쓰면 글자가 정확하게 나와요. 이모지는 빼 주세요.'},
+    {id:'from', label:'보내는 사람', type:'text', max:10, def:'캐리 산타가', ph:'예) 캐리 산타가'},
+    {id:'style', label:'엽서 스타일', type:'styles', def:'classic', options:[
+      {v:'classic',l:'클래식 체크',d:'빨강·초록 체크 테두리와 눈송이',sw:['#B4233A','#1F5640','#F3EBDD']},
+      {v:'night',l:'겨울밤 하늘',d:'남색 밤하늘과 별, 눈 내리는 지붕',sw:['#1D2B4F','#E8D9A8','#F5F1E6']},
+      {v:'knit',l:'포근한 니트',d:'크림·베이지 니트 무늬와 빨간 포인트',sw:['#EFE6D6','#C9B79A','#B4233A']}
+    ]},
+    {id:'ratio', label:'이미지 비율', type:'chips', def:'4:5', options:RATIOS}
+  ],
+  card: [
+    {id:'style', label:'카드 스타일', type:'styles', def:'watercolor', options:[
+      {v:'watercolor',l:'1. 수채화',d:'맑게 번지는 물감과 종이 질감',sw:['#7FA7B5','#D96C75','#9CC0A0']},
+      {v:'retro',l:'2. 레트로',d:'70~80년대 카드, 바랜 필름 색감',sw:['#D9822B','#7A4A2A','#2F6B4F']},
+      {v:'vintage',l:'3. 빈티지',d:'앤티크 종이에 금색 장식 테두리',sw:['#8C6A43','#7D1F2A','#C9A65A']},
+      {v:'pop',l:'4. 팝 일러스트',d:'굵은 선과 선명한 원색, 도트 무늬',sw:['#E8312F','#1C9A4B','#F7C600']}
+    ]},
+    {id:'count', label:'사진 속 가족은 몇 명인가요?', type:'chips', def:'3명', options:['2명','3명','4명','5명','6명'], help:'인원수를 알려 주면 AI가 사람을 빼거나 더하는 실수가 줄어요.'},
+    {id:'santa', label:'캐리 산타도 등장할까요?', type:'chips', def:'with', options:[{v:'with',l:'캐리 산타와 함께'},{v:'without',l:'가족만'}]},
+    {id:'headline', label:'카드 제목', type:'chips', def:'Merry Karymas', options:['Merry Karymas','Merry Christmas','메리 크리스마스'], custom:{max:15, ph:'예) 우리 가족 크리스마스'}},
+    {id:'msgs', label:'가족별 한마디', type:'rows', max:CONFIG.cardMsgRows, nameMax:6, msgMax:CONFIG.cardMsgMax,
+      def:[{name:'엄마',msg:'올 한 해 정말 고마워'},{name:'서윤',msg:'산타 할아버지 사랑해요'}],
+      help:'한 사람당 '+CONFIG.cardMsgMax+'자까지 쓸 수 있어요. 짧을수록 글자가 정확하게 나와요.'},
+    {id:'ratio', label:'이미지 비율', type:'chips', def:'4:5', options:RATIOS}
+  ],
+  fairy: [
+    {id:'place', label:'선물을 어디에 숨겼나요?', type:'chips', def:'in', options:[{v:'in',l:'집 안'},{v:'out',l:'집 밖 (공원 등)'}]},
+    {id:'spotIn', label:'숨긴 곳', type:'chips', def:'서랍 속', options:SPOTS_IN, custom:{max:15, ph:'예) 빨래 바구니 안'}, showIf:v=>v.place==='in'},
+    {id:'spotOut', label:'숨긴 곳', type:'chips', def:'벤치 아래', options:SPOTS_OUT, custom:{max:15, ph:'예) 우체통 옆'}, showIf:v=>v.place==='out'},
+    {id:'cast', label:'누가 나올까요?', type:'chips', def:'elf', options:[
+      {v:'elf',l:'요정만 (추천)',hint:'캐릭터가 하나일 때 모습이 가장 안정적으로 유지돼요.'},
+      {v:'santa',l:'캐리 산타만'},
+      {v:'both',l:'산타와 요정 함께',hint:'두 캐릭터가 함께 나오면 모습이 바뀌거나 동작이 어색해질 수 있어요.'}]}
+  ]
+};
+
+/* ---------- state ---------- */
+const STORE_KEY = 'merrykarymas-studio-v3';
+const state = { concept:'santa', values:{} };
+function defaults(cid){
+  const o = {};
+  FIELDS[cid].forEach(f=>{
+    if (f.type==='rows') o[f.id] = f.def.map(r=>({...r}));
+    else o[f.id] = f.def;
+    if (f.custom) o[f.id+'_custom'] = '';
+  });
+  return o;
+}
+CONCEPTS.forEach(c=> state.values[c.id] = defaults(c.id));
+try{
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY)||'null');
+  if (saved && saved.values){
+    CONCEPTS.forEach(c=>{ if (saved.values[c.id]) Object.assign(state.values[c.id], saved.values[c.id]); });
+    if (CONCEPTS.some(c=>c.id===saved.concept)) state.concept = saved.concept;
+  }
+}catch(e){}
+const hash = (location.hash||'').replace('#','');
+if (CONCEPTS.some(c=>c.id===hash)) state.concept = hash;
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+
+/* ---------- helpers ---------- */
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = o=> typeof o==='string' ? {v:o,l:o} : Object.assign({}, o, {l: o.l ?? o.v});
+const V = ()=> state.values[state.concept];
+function pick(cid, id){
+  const v = state.values[cid];
+  if (v[id]==='__custom') return (v[id+'_custom']||'').trim();
+  return v[id];
+}
+function or(x, fallback){ return (x && String(x).trim()) ? String(x).trim() : '['+fallback+']'; }
+const EMOJI = /\p{Extended_Pictographic}/u;
+function track(ev, params){
+  try{
+    if (typeof window.gtag==='function') window.gtag('event', ev, params||{});
+    else if (Array.isArray(window.dataLayer)) window.dataLayer.push(Object.assign({event:ev}, params||{}));
+  }catch(e){}
+}
+
+/* ---------- characters ---------- */
+function renderChars(){
+  const c = CONFIG.characterSheet;
+  const isFile = c.src && !c.src.startsWith('data:');
+  $('#chars').innerHTML = `
+    <figure class="char">
+      ${c.src ? `<img src="${esc(c.src)}" alt="${esc(c.name)} 캐릭터 이미지. 위쪽은 캐리 산타, 아래쪽은 캐리 산타 요정의 정면·측면·후면 모습">`
+              : `<div class="ph" role="img" aria-label="캐릭터 이미지 준비 중">캐릭터 이미지 준비 중</div>`}
+      <figcaption>
+        <b>${esc(c.name)}</b>
+        <span class="small muted">이 이미지 한 장만 저장하면 모든 Scene에 쓸 수 있어요. 위쪽이 캐리 산타, 아래쪽이 캐리 산타 요정이에요.</span>
+        ${isFile ? `<a class="ext" href="${esc(c.src)}" download="kary-characters.jpg" target="_blank" rel="noopener">이미지 저장하기</a>` : ''}
+      </figcaption>
+    </figure>`;
+}
+
+/* ---------- concept tags ---------- */
+function renderTags(){
+  $('#tags').innerHTML = CONCEPTS.map((c,i)=>`
+    <button type="button" class="tag" data-concept="${c.id}" aria-pressed="${c.id===state.concept}">
+      <span class="meta"><span class="pill ${c.kind==='영상'?'video':''}">${c.kind}</span>Scene ${i+1}</span>
+      <strong>${esc(c.name)}</strong>
+      <span class="lead">${esc(c.lead)}</span>
+    </button>`).join('');
+}
+$('#tags').addEventListener('click', e=>{
+  const b = e.target.closest('.tag'); if (!b) return;
+  state.concept = b.dataset.concept;
+  try{ history.replaceState(null,'','#'+state.concept); }catch(err){}
+  save(); renderTags(); renderForm(); renderOut();
+  track('concept_select',{concept:state.concept});
+  $('#form-sec').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', block:'start'});
+});
+
+/* ---------- form ---------- */
+function fieldHTML(cid, f){
+  const v = state.values[cid];
+  const fid = `${cid}-${f.id}`;
+  if (f.showIf && !f.showIf(v)) return '';
+  let h = '';
+  if (f.type==='chips'){
+    const opts = f.options.map(norm);
+    if (f.custom) opts.push({v:'__custom', l:'직접 입력'});
+    h += `<div class="field" role="radiogroup" aria-labelledby="${fid}-l"><span class="lbl" id="${fid}-l">${esc(f.label)}</span><div class="chips">`;
+    h += opts.map((o,i)=>`<input type="radio" id="${fid}-${i}" name="${fid}" value="${esc(o.v)}" data-field="${f.id}" ${v[f.id]===o.v?'checked':''}><label for="${fid}-${i}">${esc(o.l)}</label>`).join('');
+    h += `</div>`;
+    if (f.custom && v[f.id]==='__custom'){
+      h += `<input type="text" id="${fid}-custom" data-field="${f.id}_custom" maxlength="${f.custom.max}" placeholder="${esc(f.custom.ph)}" value="${esc(v[f.id+'_custom'])}" aria-label="${esc(f.label)} 직접 입력">`;
+    }
+    const sel = opts.find(o=>o.v===v[f.id]);
+    if (sel && sel.hint) h += `<p class="help">${esc(sel.hint)}</p>`;
+    else if (f.help) h += `<p class="help">${esc(f.help)}</p>`;
+    h += `</div>`;
+  } else if (f.type==='styles'){
+    h += `<div class="field" role="radiogroup" aria-labelledby="${fid}-l"><span class="lbl" id="${fid}-l">${esc(f.label)}</span><div class="styles${f.options.length%2?' list':''}">`;
+    h += f.options.map((o,i)=>`<div><input type="radio" id="${fid}-${i}" name="${fid}" value="${o.v}" data-field="${f.id}" ${v[f.id]===o.v?'checked':''}><label for="${fid}-${i}"><span class="sw">${o.sw.map(c=>`<i style="background:${c}"></i>`).join('')}</span><span><b>${esc(o.l)}</b><small>${esc(o.d)}</small></span></label></div>`).join('');
+    h += `</div></div>`;
+  } else if (f.type==='text'){
+    h += `<div class="field"><label for="${fid}">${esc(f.label)}</label>
+      <input type="text" id="${fid}" data-field="${f.id}" maxlength="${f.max}" placeholder="${esc(f.ph||'')}" value="${esc(v[f.id])}">`;
+    if (f.suggest) h += `<div class="sugg">${f.suggest.map(s=>`<button type="button" data-set="${f.id}" data-val="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;
+    if (f.help) h += `<p class="help">${esc(f.help)}</p>`;
+    h += `</div>`;
+  } else if (f.type==='textarea'){
+    h += `<div class="field"><label for="${fid}">${esc(f.label)}</label>
+      <textarea id="${fid}" data-field="${f.id}" maxlength="${f.max}" placeholder="${esc(f.ph||'')}">${esc(v[f.id])}</textarea>
+      <span class="count" id="${fid}-count"></span>
+      <div class="warn" id="${fid}-warn" hidden></div>`;
+    if (f.append) h += `<div class="sugg" aria-label="문장 추가">${f.append.map(s=>`<button type="button" data-append="${f.id}" data-val="${esc(s)}">+ ${esc(s)}</button>`).join('')}</div>`;
+    if (f.help) h += `<p class="help">${esc(f.help)}</p>`;
+    h += `</div>`;
+  } else if (f.type==='rows'){
+    const rows = v[f.id];
+    h += `<div class="field"><span class="lbl">${esc(f.label)}</span><div class="rows">`;
+    h += rows.map((r,i)=>`<div class="row">
+        <input type="text" id="${fid}-${i}-name" data-row="${f.id}" data-i="${i}" data-k="name" maxlength="${f.nameMax}" placeholder="이름" value="${esc(r.name)}" aria-label="${i+1}번째 사람 이름">
+        <input type="text" id="${fid}-${i}-msg" data-row="${f.id}" data-i="${i}" data-k="msg" maxlength="${f.msgMax}" placeholder="한마디" value="${esc(r.msg)}" aria-label="${i+1}번째 한마디">
+        <button type="button" class="icon-btn" data-delrow="${f.id}" data-i="${i}" aria-label="${i+1}번째 한마디 지우기">×</button>
+      </div>`).join('');
+    h += `</div>`;
+    if (rows.length < f.max) h += `<button type="button" class="add-btn" data-addrow="${f.id}">+ 한마디 추가</button>`;
+    if (f.help) h += `<p class="help">${esc(f.help)}</p>`;
+    h += `</div>`;
+  }
+  return h;
+}
+function renderForm(){
+  const c = CONCEPTS.find(x=>x.id===state.concept);
+  $('#h-form').textContent = c.name;
+  $('#form-lead').textContent = c.formLead;
+  $('#form').innerHTML = FIELDS[state.concept].map(f=>fieldHTML(state.concept,f)).join('');
+  updateCounters();
+}
+function updateCounters(){
+  if (state.concept!=='letter') return;
+  const f = FIELDS.letter.find(x=>x.id==='body');
+  const val = state.values.letter.body||'';
+  const cnt = $('#letter-body-count'); const warn = $('#letter-body-warn');
+  if (!cnt) return;
+  cnt.textContent = `${val.length} / ${f.max}자`;
+  cnt.classList.toggle('over', val.length>=f.max);
+  const lines = val.split('\n').filter(s=>s.trim()).length;
+  const msgs = [];
+  if (lines > f.maxLines) msgs.push(`지금 ${lines}줄이에요. ${f.maxLines}줄을 넘으면 글씨가 작아져 틀리게 나올 수 있어요.`);
+  if (EMOJI.test(val)) msgs.push('이모지는 이미지에서 깨지기 쉬워요. 빼 주세요.');
+  warn.hidden = !msgs.length; warn.textContent = msgs.join(' ');
+}
+const form = $('#form');
+form.addEventListener('submit', e=>e.preventDefault());
+form.addEventListener('input', e=>{
+  const t = e.target; const v = V();
+  if (t.dataset.row){ v[t.dataset.row][+t.dataset.i][t.dataset.k] = t.value; }
+  else if (t.dataset.field && t.type!=='radio'){ v[t.dataset.field] = t.value; }
+  else return;
+  save(); updateCounters(); renderOut();
+});
+form.addEventListener('change', e=>{
+  const t = e.target;
+  if (t.type!=='radio') return;
+  V()[t.dataset.field] = t.value;
+  save(); renderForm(); renderOut();
+  const again = document.getElementById(t.id); if (again) again.focus({preventScroll:true});
+  if (t.value==='__custom'){ const ci = document.getElementById(`${state.concept}-${t.dataset.field}-custom`); if (ci) ci.focus(); }
+});
+form.addEventListener('click', e=>{
+  const b = e.target.closest('button'); if (!b) return;
+  const v = V();
+  if (b.dataset.set){ v[b.dataset.set] = b.dataset.val; }
+  else if (b.dataset.append){
+    const f = FIELDS[state.concept].find(x=>x.id===b.dataset.append);
+    const cur = (v[f.id]||'').replace(/\s+$/,'');
+    const next = cur ? cur+'\n'+b.dataset.val : b.dataset.val;
+    if (next.length > f.max){ toast(`${f.max}자를 넘어서 더할 수 없어요. 문장을 조금 줄여 주세요.`); return; }
+    v[f.id] = next;
+  }
+  else if (b.dataset.addrow){ v[b.dataset.addrow].push({name:'',msg:''}); }
+  else if (b.dataset.delrow){ v[b.dataset.delrow].splice(+b.dataset.i,1); }
+  else return;
+  save(); renderForm(); renderOut();
+});
+
+/* ---------- prompt builders ---------- */
+const SHEET_UPLOAD = {t:'캐리마켓 캐릭터 이미지',d:'STEP 1에서 저장한 산타·요정 이미지 한 장'};
+const SHEET_IMG = '캐리마켓 캐릭터 이미지 (캐리 산타와 캐리 산타 요정이 함께 그려진 한 장)';
+function sheetRule(who){
+  const pickLine = {
+    santa:'이 중 캐리 산타만 한 명 등장시키고, 캐리 산타 요정은 넣지 마세요.',
+    elf:'이 중 캐리 산타 요정만 한 명 등장시키고, 캐리 산타는 넣지 마세요.',
+    both:'캐리 산타와 캐리 산타 요정을 각각 한 명씩만 등장시켜 주세요.'
+  }[who];
+  return `· 캐릭터 이미지에는 위쪽에 캐리 산타(흰 수염, 빨간 모자와 옷, 갈색 벨트와 금색 버클), 아래쪽에 캐리 산타 요정(갈색 머리, 뾰족한 귀, 초록 띠를 두른 빨간 모자, 초록 옷, 작은 날개)이 정면·측면·후면으로 그려져 있습니다. ${pickLine}
+· 여러 각도의 그림은 디자인 참고용입니다. 같은 캐릭터를 여러 번 그리지 말고, 각도는 장면에 맞게 자연스럽게 정해 주세요.`;
+}
+const CHAR_RULE = '얼굴, 표정 느낌, 옷 색깔, 비율, 디자인을 첨부한 캐릭터 이미지 그대로 따라 주세요. 새로 디자인하거나 다른 캐릭터로 바꾸지 마세요.';
+
+function buildSanta(){
+  const v = state.values.santa;
+  const room = or(pick('santa','room'),'공간');
+  const spot = or(v.spot,'선물 둘 자리');
+  const scene = {
+    witness:'아이가 몰래 찍은 목격 사진처럼, 캐리 산타의 옆모습이나 뒷모습이 보이고 살짝 흔들린 휴대폰 사진 느낌을 내 주세요. 산타는 카메라를 눈치채지 못한 상태입니다.',
+    shh:'캐리 산타가 카메라 쪽을 돌아보며 검지를 입에 대고 ‘쉿’ 하는 장난스러운 표정을 짓고 있습니다.'
+  }[v.scene];
+  const mood = {
+    night:'불이 꺼진 한밤중 분위기로, 트리 조명이나 스탠드처럼 은은하고 따뜻한 불빛만 켜져 있게 해 주세요. 공간의 구조는 그대로 두고 밝기와 조명만 바꿔 주세요.',
+    dawn:'크리스마스 새벽, 창으로 푸르스름한 빛이 막 들어오는 고요한 분위기로 해 주세요. 공간의 구조는 그대로 두고 밝기와 조명만 바꿔 주세요.',
+    asis:'조명과 밝기는 원래 사진 그대로 유지해 주세요.'
+  }[v.mood];
+  const look = {
+    illust:'캐리 산타는 원래 그림체를 유지하되, 사진 속 조명 방향과 그림자에 맞춰 자연스럽게 어울리게 해 주세요.',
+    real:'캐리 산타가 실제로 그 자리에 있는 것처럼 실감 나게 표현하되, 디자인과 색은 원본 그대로 유지해 주세요.'
+  }[v.look];
+  const text =
+`[캐리 산타 목격 사진 만들기]
+
+첨부한 이미지 2장으로 사진 1장을 만들어 주세요.
+· 첫 번째 이미지: 우리집 사진 (배경)
+· 두 번째 이미지: ${SHEET_IMG}
+
+■ 장면
+우리집 ${room}, ${spot}에 캐리 산타가 빨간색과 초록색으로 포장한 크리스마스 선물 ${v.gift}를 살며시 내려놓고 있는 순간입니다.
+${scene}
+${mood}
+
+■ 우리집 그대로 지키기 (가장 중요)
+· 첫 번째 사진의 구조, 가구, 벽, 창문, 바닥, 소품을 그대로 유지해 주세요.
+· 원래 사진의 시점과 원근감을 바꾸지 말고, 새로운 가구나 방을 만들지 마세요.
+· 캐리 산타와 선물 말고는 다른 물건, 장식, 사람을 더하지 마세요.
+
+■ 캐리 산타 그대로 지키기
+${sheetRule('santa')}
+· 캐리 산타는 ${CHAR_RULE}
+· ${look}
+· 주변 가구와 비교해 자연스러운 크기로, 발이 바닥에 닿아 있고 바닥에 그림자가 생기게 해 주세요.
+
+■ 결과물
+· ${RATIO_TEXT[v.ratio]} 이미지 1장
+· 글자, 로고, 워터마크는 넣지 마세요.`;
+  return {
+    uploads:[{t:'우리집 사진',d:'산타가 선물을 둘 자리가 잘 보이게 찍은 사진'},SHEET_UPLOAD],
+    prompts:[{title:'ChatGPT에 붙여넣을 프롬프트', text}],
+    how:'image'
+  };
+}
+
+function letterLines(){
+  return (state.values.letter.body||'').split('\n').map(s=>s.trim()).filter(Boolean);
+}
+function buildLetter(){
+  const v = state.values.letter;
+  const to = or(v.to,'받는 아이');
+  const from = or(v.from,'보내는 사람');
+  const lines = letterLines();
+  const bodyQ = lines.length ? lines.map(l=>`「${l}」`).join('\n') : '「[편지 내용]」';
+  const style = {
+    classic:'빨강·초록 체크무늬 테두리와 작은 눈송이, 호랑가시나무 잎으로 꾸민 클래식한 크리스마스 엽서. 편지지 부분은 따뜻한 아이보리색 종이 질감.',
+    night:'깊은 남색 겨울 밤하늘에 반짝이는 별과 눈 내리는 지붕이 있는 엽서. 편지지 부분은 밝은 크림색 종이로 해서 글씨가 잘 보이게.',
+    knit:'크림색과 베이지, 빨강이 섞인 포근한 니트 무늬 테두리의 엽서. 편지지 부분은 부드러운 흰색 종이 질감.'
+  }[v.style];
+  const allText = `「${to}」\n${bodyQ}\n「${from}」`;
+  const text =
+`[캐리 산타의 편지 엽서 만들기]
+
+첨부한 ${SHEET_IMG} 속 캐리 산타를 사용해 크리스마스 엽서 이미지 1장을 만들어 주세요.
+캐리 산타가 우리 아이에게 직접 쓴 편지처럼 보여야 합니다.
+
+■ 엽서 디자인
+· ${style}
+· 엽서 아래쪽 구석에 캐리 산타가 편지를 건네는 듯한 모습으로 작게 등장합니다.
+${sheetRule('santa')}
+· 캐리 산타는 ${CHAR_RULE}
+· 엽서 가운데에 편지지 영역을 넓고 깨끗하게 두어 글씨가 잘 보이게 해 주세요.
+
+■ 엽서에 쓸 글 (가장 중요)
+아래 「 」 안의 한글을 한 글자도 바꾸지 말고 그대로 써 주세요.
+맞춤법을 고치거나, 단어를 바꾸거나, 문장을 더하거나 빼지 마세요. 줄바꿈도 그대로 지켜 주세요. 「 」 기호는 쓰지 마세요.
+
+맨 위:
+「${to}」
+
+본문 (한 줄씩):
+${bodyQ}
+
+맨 아래 오른쪽:
+「${from}」
+
+■ 글씨
+· 손으로 쓴 듯 따뜻하지만, 아이도 읽을 수 있게 또박또박하고 큰 한글 손글씨로 써 주세요.
+· 글씨와 배경의 색 대비를 뚜렷하게 하고, 글씨 위에 무늬나 장식이 겹치지 않게 해 주세요.
+· 위의 글 말고는 다른 글자(영어 문구, 날짜, 로고 등)를 넣지 마세요.
+
+■ 결과물
+· ${RATIO_TEXT[v.ratio]} 이미지 1장`;
+  return {
+    uploads:[SHEET_UPLOAD],
+    prompts:[{title:'ChatGPT에 붙여넣을 프롬프트', text}],
+    how:'image'
+  };
+}
+
+const CARD_STYLES = {
+  watercolor:{n:'수채화', d:'맑은 수채 물감이 종이에 번진 느낌. 하얀 수채화 종이 질감, 부드러운 빨강·초록 포인트, 손으로 그린 호랑가시나무와 눈송이 테두리. 차분하고 따뜻한 분위기.'},
+  retro:{n:'레트로', d:'1970~80년대 크리스마스 카드 느낌. 살짝 바랜 필름 색감, 오렌지·브라운·빨강·초록 톤, 굵고 둥근 레트로 글씨, 오래된 인쇄물의 거친 질감.'},
+  vintage:{n:'빈티지', d:'1900년대 초 고전 크리스마스 카드 느낌. 앤티크 종이 질감, 세피아 톤에 짙은 빨강·초록, 금색 장식 테두리와 리본, 우아한 장식 프레임.'},
+  pop:{n:'팝 일러스트', d:'굵은 외곽선과 선명한 원색의 평면 팝 일러스트. 빨강·초록·노랑 위주의 경쾌한 색, 도트 무늬 배경, 귀엽고 발랄한 분위기.'}
+};
+function buildCard(){
+  const v = state.values.card;
+  const st = CARD_STYLES[v.style];
+  const n = v.count;
+  const withSanta = v.santa==='with';
+  const headline = or(pick('card','headline'),'카드 제목');
+  const msgs = v.msgs.filter(r=>(r.msg||'').trim()).map(r=> r.name && r.name.trim() ? `「${r.name.trim()}: ${r.msg.trim()}」` : `「${r.msg.trim()}」`);
+  const msgPart = msgs.length ? `\n· 카드 아래쪽 메시지 영역에 한 줄씩:\n${msgs.map(m=>'  '+m).join('\n')}` : '';
+  const text =
+`[크리스마스 카드 스튜디오 · ${st.n}]
+
+첨부한 ${withSanta?'이미지 2장':'가족 사진'}으로 크리스마스 카드 이미지 1장을 만들어 주세요.
+· 첫 번째 이미지: 우리 가족 사진${withSanta?'\n· 두 번째 이미지: '+SHEET_IMG:''}
+
+■ 스타일: ${st.n}
+${st.d}
+
+■ 가족 그대로 지키기 (가장 중요)
+· 사진 속 가족은 모두 ${n}입니다. 사람을 더하거나 빼지 마세요.
+· 한 사람 한 사람의 얼굴 생김새, 헤어스타일, 표정, 서 있는 위치를 원본 사진처럼 유지하고, 그림체만 위 스타일로 바꿔 주세요.
+${withSanta
+  ? `${sheetRule('santa')}
+· 캐리 산타는 가족 옆에 함께 서서 축하하는 모습으로 넣어 주세요. ${CHAR_RULE} 그림체만 카드 스타일에 맞춰 주세요.`
+  : '· 가족 말고 다른 인물이나 캐릭터는 넣지 마세요.'}
+
+■ 카드에 쓸 글 (가장 중요)
+아래 「 」 안의 글을 한 글자도 바꾸지 말고 그대로 써 주세요. 맞춤법을 고치거나 문장을 더하거나 빼지 마세요. 「 」 기호는 쓰지 마세요.
+· 카드 맨 위 제목: 「${headline}」${msgPart}
+· 글씨는 크고 또박또박하게, 배경과 대비가 뚜렷하게 써 주세요. 위의 글 말고 다른 글자는 넣지 마세요.
+
+■ 결과물
+· ${RATIO_TEXT[v.ratio]} 이미지 1장`;
+  const uploads = [{t:'가족 사진',d:'얼굴이 정면으로 잘 보이는 사진'}];
+  if (withSanta) uploads.push(SHEET_UPLOAD);
+  const allText = [`「${headline}」`, ...msgs].join('\n');
+  return {
+    uploads,
+    prompts:[{title:'ChatGPT에 붙여넣을 프롬프트', text}],
+    how:'image'
+  };
+}
+
+function buildFairy(){
+  const v = state.values.fairy;
+  const inside = v.place==='in';
+  const spotId = inside ? 'spotIn' : 'spotOut';
+  const list = inside ? SPOTS_IN : SPOTS_OUT;
+  const spotKo = or(pick('fairy',spotId),'숨긴 곳');
+  const preset = list.find(s=>s.v===v[spotId]);
+  const spotEn = preset ? preset.en : 'into the hiding spot shown in the first frame';
+  const cast = v.cast;
+  const subj = {elf:'캐리 산타 요정이', santa:'캐리 산타가', both:'캐리 산타와 캐리 산타 요정이'}[cast];
+  const imgLines = `· 첫 번째 이미지: 선물을 숨긴 장소 사진 (배경)\n· 두 번째 이미지: ${SHEET_IMG}`;
+  const sizeLines = [];
+  if (cast!=='santa') sizeLines.push('· 캐리 산타 요정은 어른 무릎 높이 정도의 작은 크기로, 숨긴 곳 주변 물건과 비교해 자연스럽게 맞춰 주세요.');
+  if (cast!=='elf') sizeLines.push('· 캐리 산타는 실제 어른 키에 맞는 자연스러운 크기로 해 주세요.');
+  const step1 =
+`[메리캐리마스 요정 출몰 · 1단계 첫 장면 만들기]
+
+첨부한 이미지 2장으로 세로 9:16 사진 1장을 만들어 주세요. 이 사진은 다음 단계에서 영상의 첫 장면으로 씁니다.
+${imgLines}
+
+■ 장면
+${inside?'우리집 ':'사진 속 장소의 '}${spotKo}에 ${subj} 빨간색과 초록색으로 포장한 작은 크리스마스 선물을 막 숨기려는 순간입니다. 선물은 숨길 곳 바로 앞에 있고, 캐릭터는 몸을 낮추고 살금살금 움직이는 자세입니다.
+
+■ 장소 그대로 지키기 (가장 중요)
+· 첫 번째 사진의 구조, 물건, 시점, 조명을 그대로 유지해 주세요. 새로운 물건이나 장식을 만들지 마세요.
+· 숨길 곳과 캐릭터가 화면 가운데에 오게 하고, 위아래에 여유 공간을 남겨 주세요.
+
+■ 캐릭터 그대로 지키기
+${sheetRule(cast)}
+· ${CHAR_RULE}
+${sizeLines.join('\n')}
+· 바닥이나 주변 물건에 자연스러운 그림자가 생기게 해 주세요.
+
+■ 결과물
+· 세로 9:16 비율 이미지 1장
+· 글자, 로고, 워터마크는 넣지 마세요.`;
+
+  const en = {
+    elf:{s:'The small Christmas elf', v:['tucks','turns','puts','its','tiptoes','leaves']},
+    santa:{s:'Santa', v:['tucks','turns','puts','his','tiptoes','leaves']},
+    both:{s:'Santa and the small Christmas elf', v:['tuck','turn','put','their','tiptoe','leave']}
+  }[cast];
+  const step2 =
+`Vertical 9:16 video, 8 seconds (10 seconds if available). Use the uploaded image as the first frame.
+${en.s} quickly ${en.v[0]} the wrapped present ${spotEn}.
+Next, ${{elf:'the elf',santa:'Santa',both:'they'}[cast]} ${en.v[1]} toward the camera and ${en.v[2]} a finger to ${en.v[3]} lips in a playful "shh" gesture.
+Then ${{elf:'the elf',santa:'Santa',both:'they'}[cast]} ${en.v[4]} away${cast==='both'?' together':''} and ${en.v[5]} the frame completely.
+In the final 1-2 seconds, only the hidden present remains, partly visible.
+Keep the place and the character${cast==='both'?'s':''} exactly the same as in the first frame.
+Camera stays steady with a very slight, slow push-in.
+Small, gentle, natural movement. Soft, playful sound effects only, no speech.
+No extra characters, no text, no new decorations.`;
+
+  const uploads = [{t:'숨긴 장소 사진',d:'세로로 찍고, 숨긴 곳이 화면 가운데 오게'}, SHEET_UPLOAD];
+  return {
+    uploads,
+    prompts:[
+      {title:'1단계 · ChatGPT에서 첫 장면 이미지 만들기', sub:'위 사진들을 첨부하고 붙여넣어요. 완성된 이미지는 길게 눌러 사진첩에 저장해 주세요.', text:step1},
+      {title:'2단계 · Google Flow에서 영상 만들기', sub:'아래 가이드를 따라 Flow에 1단계 이미지를 올리고 붙여넣어요. Flow에 맞춰 영어로 준비했어요.', text:step2}
+    ],
+    how:'video-flow',
+    flow:true
+  };
+}
+
+const BUILDERS = {santa:buildSanta, letter:buildLetter, card:buildCard, fairy:buildFairy};
+
+const HOW = {
+  image:[
+    'ChatGPT 앱(또는 chatgpt.com)에서 새 채팅을 열어요.',
+    '+ 버튼을 눌러 위 사진을 번호 순서대로 첨부해요.',
+    '복사한 프롬프트를 붙여넣고 보내요.',
+    '결과가 아쉬우면 새 채팅을 열지 말고, 같은 채팅에서 바꾸고 싶은 점을 말해 고쳐 달라고 해 보세요. 무료 버전은 하루에 만들 수 있는 이미지 수가 적어요.'
+  ],
+  'video-flow':[
+    'ChatGPT에서 새 채팅을 열고 위 사진을 번호 순서대로 첨부한 뒤, 1단계 프롬프트를 붙여넣어요.',
+    '만들어진 첫 장면 이미지를 길게 눌러 사진첩에 저장해요.',
+    'Google Flow에서 저장한 이미지를 올리고 2단계 프롬프트로 영상을 만들어요. 처음이라면 아래 가이드를 차례대로 따라 해 주세요.'
+  ]
+};
+
+const FLOW_GUIDE = [
+  {h:'Flow 접속하고 가입하기', steps:[
+    '인스타그램 안에서 이 페이지를 보고 있다면, 오른쪽 위 ⋯ 메뉴에서 ‘외부 브라우저로 열기’를 눌러 Chrome이나 Safari로 옮겨 주세요. 인스타그램 안 화면에서는 구글 로그인이 막힐 수 있어요.',
+    '주소창에 flow.google 을 입력해 Google Flow에 들어가요.',
+    '로그인 버튼을 눌러 구글 계정으로 로그인해요. 계정이 없다면 같은 화면에서 ‘계정 만들기’로 먼저 가입해요. Flow는 만 18세 이상만 쓸 수 있어요.',
+    '처음 들어가면 나오는 이용 약관과 안내에 동의해요.'
+  ]},
+  {h:'첫 장면 이미지 올리기', steps:[
+    '‘New project(새 프로젝트)’를 눌러 새 작업을 시작해요.',
+    '프롬프트 입력창 옆의 이미지(+) 아이콘을 눌러, ChatGPT에서 저장한 1단계 이미지를 올려요. 이미지를 첫 장면으로 쓰는 메뉴(Frames to Video, 시작 프레임)가 보이면 그 칸에 올려 주세요.'
+  ]},
+  {h:'설정하고 영상 만들기', steps:[
+    '입력창의 설정에서 화면 비율을 9:16(세로)으로 바꿔요.',
+    '영상 길이는 8초로 골라요. 10초를 고를 수 있으면 10초도 좋아요.',
+    '한 번에 만들 영상 개수는 1개로 맞춰요. 개수만큼 크레딧이 차감돼요.',
+    '모델은 크레딧 표시가 10 안팎인 것을 골라요. 모델마다 필요한 크레딧이 화면에 표시돼요.',
+    'STEP 3의 2단계 프롬프트를 복사해 입력창에 붙여넣고, 만들기(Generate) 버튼을 눌러요. 영상이 완성될 때까지 잠시 기다려 주세요.'
+  ]},
+  {h:'저장하고 인스타그램에 올리기', steps:[
+    '완성된 영상을 눌러 다운로드(Download)를 누르면 MP4 파일로 저장돼요.',
+    '아이폰은 ‘파일’ 앱에 저장되니, 파일을 열고 공유 버튼 → ‘비디오 저장’을 눌러 사진첩으로 옮겨 주세요. 갤럭시는 갤러리의 다운로드 폴더에서 바로 찾을 수 있어요.',
+    '인스타그램에서 + 버튼 → 릴스 → 저장한 영상을 고르고, 캡션에 해시태그를 붙여넣은 뒤 캐리마켓 계정을 태그해 공유해요.'
+  ]}
+];
+
+/* ---------- output ---------- */
+let current = null;
+function renderOut(){
+  current = BUILDERS[state.concept]();
+  const r = current;
+  let h = '';
+  h += `<div class="pblock"><h3>이 순서대로 사진을 첨부해요</h3><ol class="uploads">${r.uploads.map(u=>`<li><div>${esc(u.t)}<small>${esc(u.d)}</small></div></li>`).join('')}</ol></div>`;
+  r.prompts.forEach((p,i)=>{
+    h += `<div class="pblock">
+      <div class="pblock-head"><div><h3>${esc(p.title)}</h3>${p.sub?`<p class="small muted">${esc(p.sub)}</p>`:''}</div>
+      <button type="button" class="copy" data-copy-prompt="${i}">프롬프트 복사</button></div>
+      <pre class="prompt" id="prompt-${i}" tabindex="0" aria-label="${esc(p.title)}">${esc(p.text)}</pre>
+    </div>`;
+  });
+  h += `<div class="box"><h3>이렇게 만들어요</h3><ol class="how">${HOW[r.how].map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>`;
+  if (r.flow){
+    let n = 0;
+    h += `<div class="box flow-guide"><div class="sec-head"><h3>Google Flow 사용 가이드</h3><p class="small muted">Flow가 처음이어도 이 순서대로 따라 하면 돼요.</p></div>
+      <div class="credit"><b>무료로 만들 수 있어요</b><p>Google Flow는 매일 50크레딧을 무료로 줘요. 이 프롬프트로 만드는 영상은 10크레딧 안팎이라 무료 크레딧으로 충분히 만들 수 있어요.</p>
+        <ul><li>모델과 영상 길이에 따라 필요한 크레딧이 달라요. 만들기 전에 화면에 표시되는 크레딧을 확인해 주세요.</li>
+        <li>쓰지 않은 크레딧은 다음 날로 넘어가지 않아요.</li>
+        <li>한국 시간 밤 11시부터 새벽 2시쯤에는 무료 사용자의 영상 만들기가 막힐 수 있어요. 이 시간을 피해 주세요.</li></ul></div>
+      ${FLOW_GUIDE.map(g=>{ const start = n+1; n += g.steps.length; return `<div class="fg"><h4>${esc(g.h)}</h4><ol class="how" start="${start}">${g.steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>`; }).join('')}
+      <a class="ext" href="https://flow.google" target="_blank" rel="noopener">Google Flow 열기 (flow.google)</a>
+      <p class="small muted">Flow 화면의 메뉴 이름은 업데이트에 따라 조금 다를 수 있어요.</p>
+    </div>`;
+  }
+  const tags = CONFIG.hashtags.join(' ');
+  h += `<div class="box"><h3>인스타그램에 올릴 때</h3>
+    <div class="share"><code id="tags-text">${esc(tags)}</code><button type="button" class="copy-sm" data-copy-tags>해시태그 복사</button></div>
+    <p class="small muted">게시물에 캐리마켓 계정을 태그해 주세요. 아이 얼굴이 나온 사진은 공개 범위를 한 번 더 확인해 주세요.</p></div>`;
+  $('#out').innerHTML = h;
+}
+
+$('#out').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if (!b || !current) return;
+  if (b.dataset.copyPrompt!==undefined){
+    const i = +b.dataset.copyPrompt;
+    const toFlow = state.concept==='fairy' && i===1;
+    copy(current.prompts[i].text, document.getElementById('prompt-'+i), toFlow ? '프롬프트를 복사했어요. Google Flow에 붙여넣어 주세요.' : '프롬프트를 복사했어요. ChatGPT에 붙여넣어 주세요.');
+    track('prompt_copy',{concept:state.concept, step:i+1});
+  } else if (b.dataset.copyTags!==undefined){
+    copy(CONFIG.hashtags.join(' '), document.getElementById('tags-text'), '해시태그를 복사했어요.');
+    track('hashtag_copy',{concept:state.concept});
+  }
+});
+
+/* ---------- copy with fallbacks ---------- */
+function selectEl(el){
+  try{ const range = document.createRange(); range.selectNodeContents(el); const s = window.getSelection(); s.removeAllRanges(); s.addRange(range); }catch(e){}
+}
+function legacyCopy(text){
+  try{
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.top='0'; ta.style.left='0'; ta.style.opacity='0'; ta.style.fontSize='16px';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand('copy'); document.body.removeChild(ta); return ok;
+  }catch(e){ return false; }
+}
+function copy(text, el, okMsg){
+  const fail = ()=>{
+    if (legacyCopy(text)) { toast(okMsg); return; }
+    if (el) selectEl(el);
+    toast('자동 복사가 안 됐어요. 선택된 글을 길게 눌러 복사해 주세요.');
+  };
+  try{
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(()=>toast(okMsg), fail);
+    } else fail();
+  }catch(e){ fail(); }
+}
+let tt;
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(tt); tt = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+/* ---------- init ---------- */
+renderChars(); renderTags(); renderForm(); renderOut();
+</script>
+</body>
+</html>
