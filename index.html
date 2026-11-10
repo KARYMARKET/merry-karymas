@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>메리캐리마스 스튜디오</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&family=Gowun+Dodum&display=swap">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <meta name="description" content="KARYMARKET 크리스마스 캠페인: 사진과 몇 가지 선택만으로 ChatGPT에 붙여넣을 맞춤 프롬프트를 만들어요.">
 <style>
 :root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -31,8 +30,8 @@ img{max-width:100%}
   --warn-bg:#FFF4DA;
   --warn-fg:#6B4A00;
   --on-accent:#FFFFFF;
-  --f-display:"Hahmlet","Nanum Myeongjo","AppleMyungjo",serif;
-  --f-body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --f-display:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --f-body:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
   --r:14px;
 }
 @media (prefers-color-scheme: dark){
@@ -48,20 +47,20 @@ img{max-width:100%}
   --warn-bg:#3A2F12; --warn-fg:#F5D98F; --on-accent:#22090E; color-scheme:dark;
 }
 *{box-sizing:border-box}
-body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:anywhere}
 .wrap{max-width:600px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 56px;display:flex;flex-direction:column;gap:40px}
 .ribbon{height:10px;background:linear-gradient(var(--berry),var(--berry)) top/100% 6px no-repeat,linear-gradient(var(--gold),var(--gold)) 0 7px/100% 1px no-repeat}
-h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.3}
-h1{font-size:clamp(1.9rem,7vw,2.5rem);font-weight:700;letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.3;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere}
+h1{font-size:clamp(1.9rem,7vw,2.5rem);font-weight:800;letter-spacing:-.01em}
 h2{font-size:1.35rem;font-weight:700}
 h3{font-size:1.05rem;font-weight:700}
 p{margin:0}
-.eyebrow{font-family:var(--f-display);font-size:.75rem;letter-spacing:.14em;color:var(--berry);font-weight:500}
+.eyebrow{font-family:var(--f-display);font-size:.75rem;letter-spacing:.14em;color:var(--berry);font-weight:600}
 .muted{color:var(--muted)}
 .small{font-size:.875rem}
 section{display:flex;flex-direction:column;gap:16px}
 .sec-head{display:flex;flex-direction:column;gap:4px}
-.step-no{font-family:var(--f-display);font-size:.8rem;color:var(--pine);letter-spacing:.06em;font-weight:500}
+.step-no{font-family:var(--f-display);font-size:.8rem;color:var(--pine);letter-spacing:.06em;font-weight:600}
 
 /* hero */
 .hero{padding-top:28px;display:flex;flex-direction:column;gap:14px}
@@ -71,7 +70,7 @@ section{display:flex;flex-direction:column;gap:16px}
 .flow b{font-family:var(--f-display);color:var(--berry);font-size:1rem}
 
 /* characters */
-.chars{display:flex;flex-direction:column}
+.chars{display:flex;flex-direction:column;gap:10px}
 .char{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .char img{width:100%;height:auto;border-radius:10px;max-width:100%;display:block}
 .char .ph{width:100%;aspect-ratio:1/1;border-radius:10px;background:var(--pine-soft);max-width:100%}
@@ -96,7 +95,7 @@ section{display:flex;flex-direction:column;gap:16px}
 /* form */
 .form{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 16px;display:flex;flex-direction:column;gap:22px}
 .field{display:flex;flex-direction:column;gap:8px;min-width:0}
-.field>label,.field>.lbl{font-family:var(--f-display);font-weight:500;font-size:.98rem}
+.field>label,.field>.lbl{font-family:var(--f-display);font-weight:600;font-size:.98rem}
 .help{font-size:.82rem;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips input{position:absolute;opacity:0;pointer-events:none}
@@ -171,27 +170,27 @@ footer{font-size:.8rem;color:var(--muted);display:flex;flex-direction:column;gap
     <h1>메리캐리마스 스튜디오</h1>
     <p class="lede">우리집 사진, 가족 사진에 캐리 산타를 초대해 보세요. 몇 가지만 고르면 ChatGPT에 그대로 붙여넣을 맞춤 프롬프트를 만들어 드려요.</p>
     <ol class="flow">
-      <li><b>1</b>캐릭터 이미지 저장</li>
-      <li><b>2</b>만들 것 고르고 내용 입력</li>
-      <li><b>3</b>프롬프트 복사해서 ChatGPT에 붙여넣기</li>
+      <li><b>1</b>만들 Scene 고르기</li>
+      <li><b>2</b>Scene에 맞는 캐릭터 이미지 저장</li>
+      <li><b>3</b>내용 입력 후 프롬프트 복사해서 붙여넣기</li>
     </ol>
   </header>
 
-  <section id="characters" aria-labelledby="h-chars">
-    <div class="sec-head">
-      <p class="step-no">STEP 1</p>
-      <h2 id="h-chars">캐릭터 이미지를 먼저 저장해 주세요</h2>
-      <p class="muted small">‘이미지 저장하기’를 누르거나, 이미지를 길게 눌러 사진첩에 저장해요. 저장이 안 되면 오른쪽 위 ⋯ 메뉴에서 ‘외부 브라우저로 열기’를 눌러 주세요.</p>
-    </div>
-    <div class="chars" id="chars"></div>
-  </section>
-
   <section id="pick" aria-labelledby="h-pick">
     <div class="sec-head">
-      <p class="step-no">STEP 2</p>
+      <p class="step-no">STEP 1</p>
       <h2 id="h-pick">무엇을 만들까요?</h2>
     </div>
     <div class="tags" id="tags"></div>
+  </section>
+
+  <section id="characters" aria-labelledby="h-chars">
+    <div class="sec-head">
+      <p class="step-no">STEP 2</p>
+      <h2 id="h-chars">캐릭터 이미지를 저장해 주세요</h2>
+      <p class="muted small">‘이미지 저장하기’를 누르거나, 이미지를 길게 눌러 사진첩에 저장해요. 저장이 안 되면 오른쪽 위 ⋯ 메뉴에서 ‘외부 브라우저로 열기’를 눌러 주세요.</p>
+    </div>
+    <div class="chars" id="chars"></div>
   </section>
 
   <section id="form-sec" aria-labelledby="h-form">
@@ -226,65 +225,66 @@ const CONFIG = {
   cardMsgRows: 5,       // 3번 카드 한마디 최대 개수
   hashtags: ['#메리캐리마스', '#캐리산타', '#캐리마켓'],
   // 캐리 산타와 캐리 산타 요정이 함께 들어간 캐릭터 이미지 한 장 (index.html과 같은 폴더에 올려 주세요)
-  characterSheet: { name: '캐리 산타 & 캐리 산타 요정', src: 'kary-characters.jpg' }
+  // Scene별로 저장할 캐릭터 이미지. src가 비어 있으면 캐릭터 보드를 대신 보여줘요.
+  assets: {
+    board: { name: '캐리마켓 캐릭터 보드', src: 'kary-character-board.jpg', desc: '캐리 산타, 캐리 산타 요정, KARYMARKET 쇼핑백이 한 장에 들어 있어요.' },
+    real:  { name: '캐리마켓 실사 캐릭터 보드', src: 'kary-real-board.jpg', desc: '실사 캐리 산타, 실사 캐리 산타 요정, KARYMARKET 쇼핑백이 한 장에 들어 있어요.' }
+  },
+  sceneAsset: { santa: 'real', letter: 'board', card: 'board', fairy: 'real' }
 };
 /* ========================================= */
 
 const RATIOS = [{v:'4:5',l:'4:5 피드'},{v:'9:16',l:'9:16 스토리'},{v:'1:1',l:'1:1 정사각'}];
-const RATIO_TEXT = {'4:5':'세로 4:5 비율(인스타그램 피드용)','9:16':'세로 9:16 비율(스토리·릴스용)','1:1':'정사각형 1:1 비율'};
-const ORD = ['첫 번째','두 번째','세 번째'];
+const RATIO_EN = {'4:5':'vertical 4:5 image (Instagram feed)','9:16':'vertical 9:16 image (Stories / Reels)','1:1':'square 1:1 image'};
 
 const SPOTS_IN = [
-  {v:'서랍 속',en:'into the open drawer'},{v:'욕조 안',en:'inside the bathtub'},
-  {v:'책장 사이',en:'between the books on the bookshelf'},{v:'침대 밑',en:'under the bed'},
-  {v:'소파 쿠션 뒤',en:'behind the sofa cushion'},{v:'트리 아래',en:'under the Christmas tree'}
+  {v:'침대 밑',en:'under the bed'},{v:'침대 머리맡',en:'by the head of the bed'},
+  {v:'소파 뒤',en:'behind the sofa'},{v:'커튼 뒤',en:'behind the curtain'},
+  {v:'옷장 안',en:'inside the wardrobe'},{v:'트리 아래',en:'under the Christmas tree'}
 ];
 const SPOTS_OUT = [
   {v:'벤치 아래',en:'under the bench'},{v:'나무 뒤',en:'behind the tree trunk'},
   {v:'화단 속',en:'among the plants in the flower bed'},{v:'미끄럼틀 아래',en:'under the slide'}
 ];
+const ROOMS = [{v:'거실',en:'living room'},{v:'아이 방',en:"child's room"},{v:'침실',en:'bedroom'},{v:'현관',en:'entryway'},{v:'주방',en:'kitchen'}];
 
 const CONCEPTS = [
-  {id:'santa', name:'캐리 산타 목격', kind:'이미지', lead:'우리집에 캐리 산타가 선물을 두고 가는 순간', formLead:'우리집 사진 한 장에 캐리 산타가 선물을 내려놓는 장면을 합성해요.'},
+  {id:'santa', name:'캐리 산타 목격', kind:'이미지', lead:'우리집에 캐리 산타가 선물을 두고 가는 순간', formLead:'우리집 사진 한 장에 캐리 산타와 요정이 KARYMARKET 쇼핑백을 선물로 두고 가는 장면을 합성해요.'},
   {id:'letter', name:'캐리 산타의 편지', kind:'이미지', lead:'부모님 마음을 산타의 엽서로', formLead:'부모님이 쓴 말을 캐리 산타가 아이에게 보낸 엽서처럼 만들어요. 짧을수록 글자가 정확하게 나와요.'},
-  {id:'card', name:'크리스마스 카드 스튜디오', kind:'이미지', lead:'가족 사진을 네 가지 스타일 카드로', formLead:'가족 사진을 고른 스타일의 크리스마스 카드로 바꾸고, 가족끼리 한마디씩 담아요.'},
-  {id:'fairy', name:'메리캐리마스 요정 출몰', kind:'영상', lead:'선물 숨긴 곳에서 쉿! 하고 달아나는 요정', formLead:'ChatGPT로 선물을 숨긴 곳의 첫 장면 이미지를 만들고, Google Flow에서 그 이미지를 8~10초 영상으로 움직여요.'}
+  {id:'card', name:'크리스마스 카드 스튜디오', kind:'이미지', lead:'가족 사진을 네 가지 스타일 카드로', formLead:'가족 사진을 고른 스타일의 크리스마스 카드로 바꾸고, 캐리 산타·요정·쇼핑백과 가족별 한마디를 담아요.'},
+  {id:'fairy', name:'메리캐리마스 요정 출몰', kind:'영상', lead:'선물 숨긴 곳에서 쉿! 하고 달아나는 요정', formLead:'ChatGPT로 KARYMARKET 쇼핑백을 숨기는 첫 장면 이미지를 만들고, Google Flow에서 그 이미지를 8~10초 영상으로 움직여요.'}
 ];
 
 const FIELDS = {
   santa: [
-    {id:'room', label:'어느 공간인가요?', type:'chips', def:'거실', options:['거실','아이 방','침실','현관','주방'], custom:{max:12, ph:'예) 다락방'}},
-    {id:'spot', label:'산타가 선물을 두는 자리', type:'text', max:20, def:'크리스마스트리 아래', ph:'예) 크리스마스트리 아래', suggest:['크리스마스트리 아래','소파 옆','침대 머리맡','창가','신발장 앞'], help:'찍은 사진 속에 실제로 보이는 자리를 적어 주세요.'},
-    {id:'gift', label:'선물 개수', type:'chips', def:'2개', options:['1개','2개','3개']},
+    {id:'room', label:'어느 공간인가요?', type:'chips', def:'거실', options:ROOMS, custom:{max:12, ph:'예) 다락방'}, help:'집 안이라 산타와 요정은 신발을 벗은 모습으로 나와요.'},
+    {id:'spot', label:'쇼핑백을 두는 자리', type:'text', max:20, def:'크리스마스트리 아래', ph:'예) 크리스마스트리 아래', suggest:['크리스마스트리 아래','소파 옆','침대 머리맡','창가','신발장 앞'], help:'찍은 사진 속에 실제로 보이는 자리를 적어 주세요.'},
     {id:'mood', label:'분위기', type:'chips', def:'night', options:[{v:'night',l:'한밤중 몰래'},{v:'dawn',l:'크리스마스 새벽'},{v:'asis',l:'사진 밝기 그대로'}]},
-    {id:'scene', label:'장면 연출', type:'chips', def:'witness', options:[{v:'witness',l:'몰래 찍힌 목격샷',hint:'아이가 몰래 찍은 듯한 사진이에요. 산타는 카메라를 눈치채지 못해요.'},{v:'shh',l:'쉿! 하는 산타',hint:'산타가 카메라를 돌아보며 쉿! 하는 장면이에요.'}]},
-    {id:'look', label:'캐리 산타 표현', type:'chips', def:'illust', options:[{v:'illust',l:'그림체 그대로'},{v:'real',l:'실제처럼 실감 나게'}]},
+    {id:'scene', label:'장면 연출', type:'chips', def:'witness', options:[{v:'witness',l:'몰래 찍힌 목격샷',hint:'아이가 몰래 찍은 듯한 사진이에요. 산타와 요정은 카메라를 눈치채지 못해요.'},{v:'shh',l:'쉿! 하는 요정',hint:'요정이 카메라를 돌아보며 쉿! 하고, 산타는 쇼핑백을 내려놓는 장면이에요.'}]},
     {id:'ratio', label:'이미지 비율', type:'chips', def:'4:5', options:RATIOS}
   ],
   letter: [
-    {id:'to', label:'받는 아이', type:'text', max:15, def:'사랑하는 서윤이에게', ph:'예) 사랑하는 서윤이에게', help:'엽서 맨 위에 들어가요.'},
+    {id:'to', label:'받는 아이', type:'text', max:15, def:'사랑하는 서윤이에게', ph:'예) 사랑하는 서윤이에게', help:'엽서의 받는 사람 칸에 들어가요.'},
     {id:'body', label:'편지 내용', type:'textarea', max:CONFIG.letterMax, maxLines:CONFIG.letterMaxLines,
       def:'올해 동생을 잘 챙겨준 거\n산타 할아버지가 다 봤단다.\n내년에도 지금처럼 환하게 웃어 주렴!',
       ph:'우리 아이에게 하고 싶은 말을 써 주세요.',
       append:['밥 잘 먹고 씩씩하게 지낸 거 다 알고 있단다.','올해도 착한 마음 고마워.','산타 할아버지가 늘 응원할게!'],
       help:'예시 문장이에요. 우리 아이에게 맞게 바꿔 주세요. '+CONFIG.letterMax+'자, '+CONFIG.letterMaxLines+'줄 이내로 쓰면 글자가 정확하게 나와요. 이모지는 빼 주세요.'},
     {id:'from', label:'보내는 사람', type:'text', max:10, def:'캐리 산타가', ph:'예) 캐리 산타가'},
-    {id:'style', label:'엽서 스타일', type:'styles', def:'classic', options:[
-      {v:'classic',l:'클래식 체크',d:'빨강·초록 체크 테두리와 눈송이',sw:['#B4233A','#1F5640','#F3EBDD']},
-      {v:'night',l:'겨울밤 하늘',d:'남색 밤하늘과 별, 눈 내리는 지붕',sw:['#1D2B4F','#E8D9A8','#F5F1E6']},
-      {v:'knit',l:'포근한 니트',d:'크림·베이지 니트 무늬와 빨간 포인트',sw:['#EFE6D6','#C9B79A','#B4233A']}
+    {id:'style', label:'엽서 스타일', type:'styles', def:'wood', options:[
+      {v:'wood',l:'A. 우드 엽서',d:'나무 엽서에 산타 마을 지도와 캐리 산타 우표',sw:['#E3C9A0','#8FA58A','#B4233A']},
+      {v:'mail',l:'B. 산타 우편 일러스트',d:'초록 물결 테두리의 손그림 우편 엽서',sw:['#2F6B4F','#F1E8DA','#D6A63A']}
     ]},
-    {id:'ratio', label:'이미지 비율', type:'chips', def:'4:5', options:RATIOS}
+    {id:'ratio', label:'이미지 비율', type:'chips', def:'4:5', options:RATIOS.filter(r=>r.v!=='9:16'), help:'엽서가 가로형이라 세로로 긴 9:16에서는 글씨가 작아져요. 그래서 4:5와 1:1만 고를 수 있어요.'}
   ],
   card: [
     {id:'style', label:'카드 스타일', type:'styles', def:'watercolor', options:[
-      {v:'watercolor',l:'1. 수채화',d:'맑게 번지는 물감과 종이 질감',sw:['#7FA7B5','#D96C75','#9CC0A0']},
-      {v:'retro',l:'2. 레트로',d:'70~80년대 카드, 바랜 필름 색감',sw:['#D9822B','#7A4A2A','#2F6B4F']},
-      {v:'vintage',l:'3. 빈티지',d:'앤티크 종이에 금색 장식 테두리',sw:['#8C6A43','#7D1F2A','#C9A65A']},
-      {v:'pop',l:'4. 팝 일러스트',d:'굵은 선과 선명한 원색, 도트 무늬',sw:['#E8312F','#1C9A4B','#F7C600']}
+      {v:'watercolor',l:'1. 수채화',d:'흰 종이 위에 번지는 수채 초상, 넓은 여백',sw:['#9FB3BF','#C8545E','#9DB89A']},
+      {v:'retro',l:'2. 레트로',d:'80년대 사진관 필름 사진, 복고풍 옷',sw:['#A97C50','#4F6E96','#7A2638']},
+      {v:'vintage',l:'3. 빈티지',d:'1900년대 석판 인쇄 엽서, 바랜 종이',sw:['#EADBBE','#B4483C','#2B2B2B']},
+      {v:'pop',l:'4. 팝 일러스트',d:'파스텔 배경의 플랫 일러스트',sw:['#C6C3F0','#AEE6BE','#F6DDBF']}
     ]},
     {id:'count', label:'사진 속 가족은 몇 명인가요?', type:'chips', def:'3명', options:['2명','3명','4명','5명','6명'], help:'인원수를 알려 주면 AI가 사람을 빼거나 더하는 실수가 줄어요.'},
-    {id:'santa', label:'캐리 산타도 등장할까요?', type:'chips', def:'with', options:[{v:'with',l:'캐리 산타와 함께'},{v:'without',l:'가족만'}]},
     {id:'headline', label:'카드 제목', type:'chips', def:'Merry Karymas', options:['Merry Karymas','Merry Christmas','메리 크리스마스'], custom:{max:15, ph:'예) 우리 가족 크리스마스'}},
     {id:'msgs', label:'가족별 한마디', type:'rows', max:CONFIG.cardMsgRows, nameMax:6, msgMax:CONFIG.cardMsgMax,
       def:[{name:'엄마',msg:'올 한 해 정말 고마워'},{name:'서윤',msg:'산타 할아버지 사랑해요'}],
@@ -292,18 +292,15 @@ const FIELDS = {
     {id:'ratio', label:'이미지 비율', type:'chips', def:'4:5', options:RATIOS}
   ],
   fairy: [
-    {id:'place', label:'선물을 어디에 숨겼나요?', type:'chips', def:'in', options:[{v:'in',l:'집 안'},{v:'out',l:'집 밖 (공원 등)'}]},
-    {id:'spotIn', label:'숨긴 곳', type:'chips', def:'서랍 속', options:SPOTS_IN, custom:{max:15, ph:'예) 빨래 바구니 안'}, showIf:v=>v.place==='in'},
-    {id:'spotOut', label:'숨긴 곳', type:'chips', def:'벤치 아래', options:SPOTS_OUT, custom:{max:15, ph:'예) 우체통 옆'}, showIf:v=>v.place==='out'},
-    {id:'cast', label:'누가 나올까요?', type:'chips', def:'elf', options:[
-      {v:'elf',l:'요정만 (추천)',hint:'캐릭터가 하나일 때 모습이 가장 안정적으로 유지돼요.'},
-      {v:'santa',l:'캐리 산타만'},
-      {v:'both',l:'산타와 요정 함께',hint:'두 캐릭터가 함께 나오면 모습이 바뀌거나 동작이 어색해질 수 있어요.'}]}
+    {id:'place', label:'선물을 어디에 숨겼나요?', type:'chips', def:'in', options:[{v:'in',l:'집 안',hint:'집 안을 고르면 산타와 요정이 신발을 벗은 모습으로 나와요.'},{v:'out',l:'집 밖 (공원 등)'}]},
+    {id:'spotIn', label:'숨긴 곳', type:'chips', def:'침대 밑', options:SPOTS_IN, showIf:v=>v.place==='in'},
+    {id:'spotOut', label:'숨긴 곳', type:'chips', def:'벤치 아래', options:SPOTS_OUT, showIf:v=>v.place==='out'},
+    {id:'cast', label:'누가 나올까요?', type:'chips', def:'elf', options:[{v:'elf',l:'요정만'},{v:'santa',l:'산타만'}], help:'KARYMARKET 쇼핑백은 어느 쪽을 골라도 함께 나와요.'}
   ]
 };
 
 /* ---------- state ---------- */
-const STORE_KEY = 'merrykarymas-studio-v3';
+const STORE_KEY = 'merrykarymas-studio-v5';
 const state = { concept:'santa', values:{} };
 function defaults(cid){
   const o = {};
@@ -346,17 +343,27 @@ function track(ev, params){
 }
 
 /* ---------- characters ---------- */
+function assetFor(cid){
+  const key = CONFIG.sceneAsset[cid] || 'board';
+  const a = CONFIG.assets[key];
+  if (a && a.src) return {key, a, fallback:false};
+  return {key:'board', a:CONFIG.assets.board, fallback: key!=='board'};
+}
 function renderChars(){
-  const c = CONFIG.characterSheet;
-  const isFile = c.src && !c.src.startsWith('data:');
+  const c = CONCEPTS.find(x=>x.id===state.concept);
+  const {a, fallback} = assetFor(state.concept);
+  const isFile = a.src && !a.src.startsWith('data:');
+  const fname = (a.src||'').split('/').pop();
+  $('#h-chars').textContent = `${c.name}에 쓸 캐릭터 이미지를 저장해 주세요`;
   $('#chars').innerHTML = `
+    ${fallback ? `<p class="warn">실사 캐릭터 이미지는 준비 중이에요. 준비되기 전까지는 아래 캐릭터 보드를 써 주세요.</p>` : ''}
     <figure class="char">
-      ${c.src ? `<img src="${esc(c.src)}" alt="${esc(c.name)} 캐릭터 이미지. 위쪽은 캐리 산타, 아래쪽은 캐리 산타 요정의 정면·측면·후면 모습">`
+      ${a.src ? `<img src="${esc(a.src)}" alt="${esc(a.name)}">`
               : `<div class="ph" role="img" aria-label="캐릭터 이미지 준비 중">캐릭터 이미지 준비 중</div>`}
       <figcaption>
-        <b>${esc(c.name)}</b>
-        <span class="small muted">이 이미지 한 장만 저장하면 모든 Scene에 쓸 수 있어요. 위쪽이 캐리 산타, 아래쪽이 캐리 산타 요정이에요.</span>
-        ${isFile ? `<a class="ext" href="${esc(c.src)}" download="kary-characters.jpg" target="_blank" rel="noopener">이미지 저장하기</a>` : ''}
+        <b>${esc(a.name)}</b>
+        <span class="small muted">${esc(a.desc)} 이 Scene에서는 이 이미지 한 장만 저장하면 돼요.</span>
+        ${isFile ? `<a class="ext" href="${esc(a.src)}" download="${esc(fname)}" target="_blank" rel="noopener">이미지 저장하기</a>` : ''}
       </figcaption>
     </figure>`;
 }
@@ -374,9 +381,9 @@ $('#tags').addEventListener('click', e=>{
   const b = e.target.closest('.tag'); if (!b) return;
   state.concept = b.dataset.concept;
   try{ history.replaceState(null,'','#'+state.concept); }catch(err){}
-  save(); renderTags(); renderForm(); renderOut();
+  save(); renderTags(); renderChars(); renderForm(); renderOut();
   track('concept_select',{concept:state.concept});
-  $('#form-sec').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', block:'start'});
+  $('#characters').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', block:'start'});
 });
 
 /* ---------- form ---------- */
@@ -487,231 +494,344 @@ form.addEventListener('click', e=>{
 });
 
 /* ---------- prompt builders ---------- */
-const SHEET_UPLOAD = {t:'캐리마켓 캐릭터 이미지',d:'STEP 1에서 저장한 산타·요정 이미지 한 장'};
-const SHEET_IMG = '캐리마켓 캐릭터 이미지 (캐리 산타와 캐리 산타 요정이 함께 그려진 한 장)';
-function sheetRule(who){
-  const pickLine = {
-    santa:'이 중 캐리 산타만 한 명 등장시키고, 캐리 산타 요정은 넣지 마세요.',
-    elf:'이 중 캐리 산타 요정만 한 명 등장시키고, 캐리 산타는 넣지 마세요.',
-    both:'캐리 산타와 캐리 산타 요정을 각각 한 명씩만 등장시켜 주세요.'
-  }[who];
-  return `· 캐릭터 이미지에는 위쪽에 캐리 산타(흰 수염, 빨간 모자와 옷, 갈색 벨트와 금색 버클), 아래쪽에 캐리 산타 요정(갈색 머리, 뾰족한 귀, 초록 띠를 두른 빨간 모자, 초록 옷, 작은 날개)이 정면·측면·후면으로 그려져 있습니다. ${pickLine}
-· 여러 각도의 그림은 디자인 참고용입니다. 같은 캐릭터를 여러 번 그리지 말고, 각도는 장면에 맞게 자연스럽게 정해 주세요.`;
+/* ===== 프롬프트 (영문) ===== */
+const UP = {
+  home:  {t:'우리집 사진', d:'선물을 둘 자리가 잘 보이게 찍은 사진', en:'a real photo of my home (a room)'},
+  board: {t:'캐리마켓 캐릭터 보드', d:'STEP 2에서 저장한 보드 이미지', en:'the KARYMARKET character board (KARY Santa, KARY Elf, a white KARYMARKET shopping bag and a red bow on plain backgrounds)'},
+  real:  {t:'캐리마켓 실사 캐릭터 보드', d:'STEP 2에서 저장한 실사 보드 이미지', en:'the KARYMARKET photo character board (a real-looking Santa, a real-looking elf, a white KARYMARKET shopping bag and a red bow on plain backgrounds)'},
+  family:{t:'가족 사진', d:'얼굴이 정면으로 잘 보이는 사진', en:'a real photo of my family'},
+  place: {t:'숨긴 장소 사진', d:'세로로 찍고, 숨긴 곳이 화면 가운데 오게', en:'a real photo of the place where I hid the present'}
+};
+
+function checkBlock(keys){
+  const list = keys.map((k,i)=>`${i+1}. [${UP[k].t}] - ${UP[k].en}`).join('\n');
+  const ex = UP[keys[keys.length-1]].t;
+  return `STEP 0 - CHECK THE ATTACHMENTS FIRST
+This request needs ${keys.length} attached image${keys.length>1?'s':''}:
+${list}
+Identify each attachment by what it shows, not by its order.
+If any required image is missing, do not create anything. Reply only in Korean, name each missing image with its Korean name in [ ], and ask me to attach it and send this prompt again. Example: "[${ex}] 이미지가 첨부되지 않았어요. 이미지를 첨부한 뒤 이 프롬프트를 다시 보내 주세요."
+If all required images are attached, start right away without asking questions. If you need to say anything to me, say it in Korean.`;
 }
-const CHAR_RULE = '얼굴, 표정 느낌, 옷 색깔, 비율, 디자인을 첨부한 캐릭터 이미지 그대로 따라 주세요. 새로 디자인하거나 다른 캐릭터로 바꾸지 마세요.';
+
+function boardBlock(who, kind){
+  const use = {
+    all:'Include all three in the scene: KARY Santa (once), KARY Elf (once) and one KARYMARKET shopping bag with its red bow.',
+    elf:'Use only KARY Elf (once) and one KARYMARKET shopping bag with its red bow. Do not include KARY Santa.',
+    santa:'Use only KARY Santa (once) and one KARYMARKET shopping bag with its red bow. Do not include KARY Elf.'
+  }[who];
+  const panels = kind==='real'
+? `CHARACTER BOARD (photo version)
+The photo character board has four panels:
+- Top left: KARY Santa - a real-looking Santa with a full white beard, round glasses, a red velvet suit with white fur trim, a black belt with a gold buckle, white gloves and black boots.
+- Top right: KARY Elf - a real-looking child elf with pointed ears, a red-and-green elf hat with a small bell, a red velvet tunic with a pointed green collar, green puffed shorts, red-and-green striped stockings and curled green shoes.
+- Bottom left: the KARYMARKET shopping bag - a white paper bag printed with the black stacked KARYMARKET logo, white paper handles, and a big red bow-shaped paper charm hanging from the handle over the front.
+- Bottom right: the red bow paper charm on its own, as a shape reference.
+Rules:
+- ${use}
+- Keep the character photorealistic, like a real person in the scene. Draw each character only once.
+- Match the board exactly: their faces, costumes, colors and proportions, and the shape and colors of the bag and the bow. Do not redesign them.
+- The things they hold on the board (Santa's sack, the elf's small toy) and the board backgrounds (trees, lights, walls) are not part of the characters. Leave them out.`
+: `CHARACTER BOARD
+The character board has four panels:
+- Top left: KARY Santa (white beard, red hat and suit, brown belt with a gold buckle), shown from the front, side and back.
+- Bottom left: KARY Elf (brown hair, pointed ears, red hat with a green band, green outfit, small translucent wings), shown from the front, side and back.
+- Top right: the KARYMARKET shopping bag - a white paper bag printed with the black stacked KARYMARKET logo, white paper handles, and a big red bow-shaped paper charm hanging from the handle over the front.
+- Bottom right: the red bow paper charm on its own, as a shape reference.
+Rules:
+- ${use}
+- The front, side and back views are design references only. Draw each character only once, at an angle that suits the scene.
+- Match the board exactly: the characters' faces, outfit colors, proportions and designs, and the shape and colors of the bag and the bow. Do not redesign them.`;
+  return `${panels}
+- The bag front is a fixed printed design. Copy it exactly as it looks on the board; do not re-typeset, complete or "fix" the logo.
+- The logo is exactly three stacked lines of large, widely spaced black capital letters, left-aligned: line 1 "KARY", line 2 "MARK", line 3 "ET". These three lines are the only text on the bag.
+- The red bow covers most of line 1, so only parts of "K" and "Y" peek out around the bow. Never repeat "KARY" below the bow, never add a fourth line, and never change the order, spacing or spelling of the lines.
+- Never alter the red bow paper charm. Keep it exactly as on the board: a flat paper cut-out with two rounded loops, a round center knot and two long tails with angled ends, solid red with thin white line details, hanging from the bag handle over the front at the same size relative to the bag.
+- Do not turn the bow into a fabric or satin ribbon, add or remove loops or tails, change its color, add patterns, text or shading effects to it, move it off the bag, or remove it.`;
+}
+
+function shoesRule(who){
+  const names = {all:'KARY Santa and KARY Elf', santa:'KARY Santa', elf:'KARY Elf'}[who];
+  const lines = [];
+  if (who!=='elf') lines.push('- KARY Santa wears plain white socks instead of his boots.');
+  if (who!=='santa') lines.push('- KARY Elf wears only its stockings, without its shoes.');
+  return `SHOES OFF INDOORS
+- This is inside a Korean home, where people take their shoes off. ${names} must not wear any shoes or boots.
+${lines.join('\n')}
+- Do not show their boots or shoes anywhere in the scene. Everything else about their costumes stays exactly as on the board.`;
+}
+
+function quoted(lines){ return lines.map(l=>`「${l}」`).join('\n'); }
+const TEXT_RULE = 'Write the text inside 「 」 exactly as given, character for character. Do not correct spelling, change words, add or remove anything, or translate. Keep the line breaks. Do not draw the 「 」 marks.';
 
 function buildSanta(){
   const v = state.values.santa;
-  const room = or(pick('santa','room'),'공간');
-  const spot = or(v.spot,'선물 둘 자리');
+  const preset = ROOMS.find(r=>r.v===v.room);
+  const roomCustom = (v.room_custom||'').trim();
+  const room = preset ? `the ${preset.en}` : (roomCustom ? `the room described in Korean as "${roomCustom}"` : '[공간 입력 필요]');
+  const spot = (v.spot||'').trim() ? `"${v.spot.trim()}" (written in Korean)` : '[선물 둘 자리 입력 필요]';
   const scene = {
-    witness:'아이가 몰래 찍은 목격 사진처럼, 캐리 산타의 옆모습이나 뒷모습이 보이고 살짝 흔들린 휴대폰 사진 느낌을 내 주세요. 산타는 카메라를 눈치채지 못한 상태입니다.',
-    shh:'캐리 산타가 카메라 쪽을 돌아보며 검지를 입에 대고 ‘쉿’ 하는 장난스러운 표정을 짓고 있습니다.'
+    witness:'Make it look like a secret photo my child snapped: Santa and the elf are seen from the side or back, with a slightly shaky phone-camera feel. Neither character notices the camera.',
+    shh:'KARY Elf turns toward the camera and puts a finger to its lips in a playful "shh" gesture, while KARY Santa is still setting the bag down.'
   }[v.scene];
   const mood = {
-    night:'불이 꺼진 한밤중 분위기로, 트리 조명이나 스탠드처럼 은은하고 따뜻한 불빛만 켜져 있게 해 주세요. 공간의 구조는 그대로 두고 밝기와 조명만 바꿔 주세요.',
-    dawn:'크리스마스 새벽, 창으로 푸르스름한 빛이 막 들어오는 고요한 분위기로 해 주세요. 공간의 구조는 그대로 두고 밝기와 조명만 바꿔 주세요.',
-    asis:'조명과 밝기는 원래 사진 그대로 유지해 주세요.'
+    night:'It is the middle of the night with the lights off; only soft, warm light from the Christmas tree or a lamp. Change only the lighting, not the room.',
+    dawn:'It is Christmas dawn, with faint bluish light just coming through the window. Change only the lighting, not the room.',
+    asis:'Keep the lighting and brightness of the original photo.'
   }[v.mood];
-  const look = {
-    illust:'캐리 산타는 원래 그림체를 유지하되, 사진 속 조명 방향과 그림자에 맞춰 자연스럽게 어울리게 해 주세요.',
-    real:'캐리 산타가 실제로 그 자리에 있는 것처럼 실감 나게 표현하되, 디자인과 색은 원본 그대로 유지해 주세요.'
-  }[v.look];
+  const k = assetFor('santa').key;
+  const look = k==='real'
+    ? 'Keep KARY Santa and KARY Elf photorealistic, matching the photo\'s light direction, color and shadows so they look like they are really in the room.'
+    : 'Keep the characters in their original soft 3D illustrated style, but match the photo\'s light direction and shadows so they blend in.';
   const text =
-`[캐리 산타 목격 사진 만들기]
+`[KARY Santa Sighting - Photo]
 
-첨부한 이미지 2장으로 사진 1장을 만들어 주세요.
-· 첫 번째 이미지: 우리집 사진 (배경)
-· 두 번째 이미지: ${SHEET_IMG}
+${checkBlock(['home',k])}
 
-■ 장면
-우리집 ${room}, ${spot}에 캐리 산타가 빨간색과 초록색으로 포장한 크리스마스 선물 ${v.gift}를 살며시 내려놓고 있는 순간입니다.
+TASK
+Create one photo by adding KARY Santa, KARY Elf and the KARYMARKET shopping bag to the home photo.
+
+SCENE
+In ${room} of my home, at the spot ${spot}, KARY Santa is quietly setting down the KARYMARKET shopping bag with the big red bow as a Christmas present. KARY Elf stands beside Santa, helping hold the bag and straightening the bow.
 ${scene}
 ${mood}
 
-■ 우리집 그대로 지키기 (가장 중요)
-· 첫 번째 사진의 구조, 가구, 벽, 창문, 바닥, 소품을 그대로 유지해 주세요.
-· 원래 사진의 시점과 원근감을 바꾸지 말고, 새로운 가구나 방을 만들지 마세요.
-· 캐리 산타와 선물 말고는 다른 물건, 장식, 사람을 더하지 마세요.
+KEEP MY HOME EXACTLY AS IT IS (top priority)
+- Keep the layout, furniture, walls, windows, floor and objects of the home photo.
+- Do not change the camera angle or perspective. Do not add furniture or rooms.
+- Add nothing except the two characters and the shopping bag: no extra objects, decorations or people.
 
-■ 캐리 산타 그대로 지키기
-${sheetRule('santa')}
-· 캐리 산타는 ${CHAR_RULE}
-· ${look}
-· 주변 가구와 비교해 자연스러운 크기로, 발이 바닥에 닿아 있고 바닥에 그림자가 생기게 해 주세요.
+${boardBlock('all', k)}
 
-■ 결과물
-· ${RATIO_TEXT[v.ratio]} 이미지 1장
-· 글자, 로고, 워터마크는 넣지 마세요.`;
-  return {
-    uploads:[{t:'우리집 사진',d:'산타가 선물을 둘 자리가 잘 보이게 찍은 사진'},SHEET_UPLOAD],
-    prompts:[{title:'ChatGPT에 붙여넣을 프롬프트', text}],
-    how:'image'
-  };
+${shoesRule('all')}
+
+SIZE AND LOOK
+- ${look}
+- KARY Santa is adult height, KARY Elf is about Santa's waist height, and the shopping bag is a real shopping-bag size.
+- Everything stands on the floor with natural shadows that match the room's lighting.
+
+OUTPUT
+- One ${RATIO_EN[v.ratio]}.
+- No text, logos or watermarks other than the KARYMARKET logo on the bag.`;
+  return { uploads:[UP.home, UP[k]], prompts:[{title:'ChatGPT에 붙여넣을 프롬프트', text}], how:'image' };
 }
 
-function letterLines(){
-  return (state.values.letter.body||'').split('\n').map(s=>s.trim()).filter(Boolean);
-}
+const POSTCARD = {
+  wood:{
+    name:'Natural Wood Postcard',
+    spec:`MOOD SPEC - Natural Wood Postcard (follow strictly)
+- Medium: the back side of a real landscape postcard printed on light birch wood with visible wood grain, photographed from directly above on a white marble surface with a few small gold star confetti around it.
+- Composition: the postcard fills most of the frame width, slightly tilted, with marble visible around the edges.
+- Left half: at the top, a small hand-drawn map illustration of a snowy Santa village (little houses, pine trees, winding paths) inside an irregular white patch, with KARY Elf carrying the KARYMARKET shopping bag along one of the paths; below it, the letter written on dashed writing lines.
+- Right half: a postage stamp in the top right corner showing a small portrait of KARY Santa; a round postmark icon with wavy cancellation lines overlapping the stamp; the recipient line; a few empty dashed address lines; the signature at the bottom right.
+- A thin vertical line divides the two halves.
+- Palette: muted red, sage green and navy on natural wood.
+- Lettering: the letter in neat handwritten print in muted red; the recipient line and signature in flowing handwriting in black ink.
+- If the shopping bag is too small for clear lettering, show it at an angle where the red bow covers most of the front.
+- Avoid: bright saturated colors, heavy decorations, glossy 3D rendering, anything overlapping the text.`,
+    pos:{to:'Recipient line (right half)', body:'Letter (left half, one line per dashed line)', from:'Signature (bottom right)'}
+  },
+  mail:{
+    name:'Santa Mail Illustration',
+    spec:`MOOD SPEC - Santa Mail Illustration (follow strictly)
+- Medium: a hand-painted gouache illustration postcard on cream paper with a matte, slightly textured finish, laid flat on a soft cream linen surface and shown from directly above.
+- Border: a Christmas-green scalloped border with white dots around the card; small gold stars and snow dots scattered on the card.
+- Layout: KARY Santa waving on the left side; KARY Elf holding the KARYMARKET shopping bag at the bottom right; in the center, two white paper label areas - a small one for the recipient line and a larger one for the letter and signature.
+- Top right: a postage stamp showing the red bow charm, with a round postmark icon and wavy cancellation lines.
+- Draw KARY Santa, KARY Elf and the bag in the same flat gouache illustration style, keeping their board designs.
+- Palette: cream, Christmas green, red, gold and soft brown.
+- Lettering: neat, large handwritten Korean in dark ink inside the white labels.
+- Avoid: photorealism, 3D rendering, dark backgrounds, decorations over the text.`,
+    pos:{to:'Recipient line (small white label)', body:'Letter (large white label, one line each)', from:'Signature (bottom right of the large label)'}
+  }
+};
 function buildLetter(){
   const v = state.values.letter;
-  const to = or(v.to,'받는 아이');
-  const from = or(v.from,'보내는 사람');
-  const lines = letterLines();
-  const bodyQ = lines.length ? lines.map(l=>`「${l}」`).join('\n') : '「[편지 내용]」';
-  const style = {
-    classic:'빨강·초록 체크무늬 테두리와 작은 눈송이, 호랑가시나무 잎으로 꾸민 클래식한 크리스마스 엽서. 편지지 부분은 따뜻한 아이보리색 종이 질감.',
-    night:'깊은 남색 겨울 밤하늘에 반짝이는 별과 눈 내리는 지붕이 있는 엽서. 편지지 부분은 밝은 크림색 종이로 해서 글씨가 잘 보이게.',
-    knit:'크림색과 베이지, 빨강이 섞인 포근한 니트 무늬 테두리의 엽서. 편지지 부분은 부드러운 흰색 종이 질감.'
-  }[v.style];
-  const allText = `「${to}」\n${bodyQ}\n「${from}」`;
+  const pc = POSTCARD[v.style] || POSTCARD.wood;
+  const to = (v.to||'').trim() || '[받는 아이]';
+  const from = (v.from||'').trim() || '[보내는 사람]';
+  const lines = (v.body||'').split('\n').map(x=>x.trim()).filter(Boolean);
   const text =
-`[캐리 산타의 편지 엽서 만들기]
+`[KARY Santa's Letter - ${pc.name}]
 
-첨부한 ${SHEET_IMG} 속 캐리 산타를 사용해 크리스마스 엽서 이미지 1장을 만들어 주세요.
-캐리 산타가 우리 아이에게 직접 쓴 편지처럼 보여야 합니다.
+${checkBlock(['board'])}
 
-■ 엽서 디자인
-· ${style}
-· 엽서 아래쪽 구석에 캐리 산타가 편지를 건네는 듯한 모습으로 작게 등장합니다.
-${sheetRule('santa')}
-· 캐리 산타는 ${CHAR_RULE}
-· 엽서 가운데에 편지지 영역을 넓고 깨끗하게 두어 글씨가 잘 보이게 해 주세요.
+TASK
+Using the character board, create one image of a Christmas postcard that KARY Santa sent from the North Pole to my child. It should feel like real Santa mail.
 
-■ 엽서에 쓸 글 (가장 중요)
-아래 「 」 안의 한글을 한 글자도 바꾸지 말고 그대로 써 주세요.
-맞춤법을 고치거나, 단어를 바꾸거나, 문장을 더하거나 빼지 마세요. 줄바꿈도 그대로 지켜 주세요. 「 」 기호는 쓰지 마세요.
+${pc.spec}
 
-맨 위:
+STAMP AND POSTMARK
+- The stamp and the postmark contain no letters or numbers at all. Use icons only (for example, a star or a snowflake inside the round postmark) with wavy lines.
+
+${boardBlock('all')}
+
+TEXT ON THE CARD (top priority)
+${TEXT_RULE}
+
+${pc.pos.to}:
 「${to}」
 
-본문 (한 줄씩):
-${bodyQ}
+${pc.pos.body}:
+${lines.length ? quoted(lines) : '「[편지 내용]」'}
 
-맨 아래 오른쪽:
+${pc.pos.from}:
 「${from}」
 
-■ 글씨
-· 손으로 쓴 듯 따뜻하지만, 아이도 읽을 수 있게 또박또박하고 큰 한글 손글씨로 써 주세요.
-· 글씨와 배경의 색 대비를 뚜렷하게 하고, 글씨 위에 무늬나 장식이 겹치지 않게 해 주세요.
-· 위의 글 말고는 다른 글자(영어 문구, 날짜, 로고 등)를 넣지 마세요.
+LETTERING RULES
+- Large and clear enough for a child to read.
+- Strong contrast between the text and the background; nothing overlapping the text.
+- No other text anywhere (no English words, dates or logos on the card, stamp or postmark) except the KARYMARKET logo on the bag.
 
-■ 결과물
-· ${RATIO_TEXT[v.ratio]} 이미지 1장`;
-  return {
-    uploads:[SHEET_UPLOAD],
-    prompts:[{title:'ChatGPT에 붙여넣을 프롬프트', text}],
-    how:'image'
-  };
+OUTPUT
+- One ${RATIO_EN[v.ratio] || RATIO_EN['4:5']}.`;
+  return { uploads:[UP.board], prompts:[{title:'ChatGPT에 붙여넣을 프롬프트', text}], how:'image' };
 }
 
 const CARD_STYLES = {
-  watercolor:{n:'수채화', d:'맑은 수채 물감이 종이에 번진 느낌. 하얀 수채화 종이 질감, 부드러운 빨강·초록 포인트, 손으로 그린 호랑가시나무와 눈송이 테두리. 차분하고 따뜻한 분위기.'},
-  retro:{n:'레트로', d:'1970~80년대 크리스마스 카드 느낌. 살짝 바랜 필름 색감, 오렌지·브라운·빨강·초록 톤, 굵고 둥근 레트로 글씨, 오래된 인쇄물의 거친 질감.'},
-  vintage:{n:'빈티지', d:'1900년대 초 고전 크리스마스 카드 느낌. 앤티크 종이 질감, 세피아 톤에 짙은 빨강·초록, 금색 장식 테두리와 리본, 우아한 장식 프레임.'},
-  pop:{n:'팝 일러스트', d:'굵은 외곽선과 선명한 원색의 평면 팝 일러스트. 빨강·초록·노랑 위주의 경쾌한 색, 도트 무늬 배경, 귀엽고 발랄한 분위기.'}
+  watercolor:{n:'Watercolor', spec:`MOOD SPEC - Watercolor (follow strictly)
+- Medium: a loose, hand-painted watercolor portrait on white cold-press watercolor paper, with light pencil underdrawing visible.
+- Composition: figures only, no full background; the edges fade out into soft paint bleeds with plenty of white space. An optional thin gray-green foliage wreath.
+- Palette: soft, muted natural tones with red and green Christmas accents.
+- Texture: visible paper grain, wet-edge blooms and transparent layered washes.
+- Lettering: the title in watercolor brush lettering with a red-to-green bleed; the messages in fine, neat handwriting.
+- Characters and bag: painted in the same gentle storybook watercolor style, keeping their board designs.
+- Avoid: bold outlines, vector or flat graphics, photorealism, dark or fully filled backgrounds.`},
+  retro:{n:'Retro', spec:`MOOD SPEC - Retro (follow strictly)
+- Medium: NOT an illustration. A real-looking family photo taken at a 1980s Korean photo studio, printed as an old photo with a white border.
+- Look: faded 35mm film with slight grain and noise, a warm sepia color cast and soft studio lighting.
+- Setting: a studio backdrop with heavy patterned velvet curtains and antique props such as a rotary telephone, a porcelain vase and an upholstered chair.
+- Clothes: change everyone's outfits to 1980s retro clothes (denim jackets, patterned knit sweaters, collared shirts).
+- Characters: KARY Santa and KARY Elf stand with the family as soft, plush-like figures that keep their board designs, captured in the same film look (same grain, color cast and lighting).
+- Lettering: the title and messages handwritten in pen on the white border below the photo.
+- Avoid: a cartoon or illustration look, modern clothes, smartphones or other modern objects, crisp digital sharpness, HDR.`},
+  vintage:{n:'Vintage', spec:`MOOD SPEC - Vintage (follow strictly)
+- Medium: an illustrated Christmas postcard in the style of early-1900s to 1930s chromolithograph prints (an illustration, not a photo).
+- Palette: faded pastel colors with accents of black, deep red and muted gold.
+- Background: an optional snowy village with snow-covered cottages and pine trees behind the family.
+- Frame: an ornamental printed border.
+- Texture: aged, slightly yellowed cream paper, soft print grain and gently worn edges.
+- Lettering: the title in a classic ornate serif; the Korean messages in a classic Myeongjo-style serif that stays clear and legible.
+- Characters and bag: drawn as part of the same antique print, keeping their board designs.
+- Avoid: neon or highly saturated colors, glossy 3D, clean modern digital graphics, photorealism.`},
+  pop:{n:'Pop Illustration', spec:`MOOD SPEC - Pop Illustration (follow strictly)
+- Medium: a flat vector illustration with clean, consistent dark outlines.
+- Background: one solid pastel color (lavender, mint, peach or sky blue) with a large, soft white blob shape behind the figures.
+- People: simplified, cute, rounded figures with flat colors and minimal shading.
+- Details: a few small sparkles and stars.
+- Lettering: rounded handwritten-style lettering, the title at the top and the messages below.
+- Characters and bag: simplified into the same flat outlined style, keeping their board designs.
+- Avoid: gradients, realistic shading, watercolor texture, photo texture, busy patterns.`}
 };
 function buildCard(){
   const v = state.values.card;
-  const st = CARD_STYLES[v.style];
-  const n = v.count;
-  const withSanta = v.santa==='with';
-  const headline = or(pick('card','headline'),'카드 제목');
-  const msgs = v.msgs.filter(r=>(r.msg||'').trim()).map(r=> r.name && r.name.trim() ? `「${r.name.trim()}: ${r.msg.trim()}」` : `「${r.msg.trim()}」`);
-  const msgPart = msgs.length ? `\n· 카드 아래쪽 메시지 영역에 한 줄씩:\n${msgs.map(m=>'  '+m).join('\n')}` : '';
+  const st = CARD_STYLES[v.style] || CARD_STYLES.watercolor;
+  const retro = v.style==='retro';
+  const n = parseInt(v.count,10) || 3;
+  const headline = pick('card','headline') || '[카드 제목]';
+  const msgs = v.msgs.filter(r=>(r.msg||'').trim()).map(r=> r.name && r.name.trim() ? `${r.name.trim()}: ${r.msg.trim()}` : r.msg.trim());
+  const keep = retro
+    ? `- Keep each person's facial features, hairstyle, expression and position as in the original photo.
+- The only changes allowed to the people: their clothes become 1980s retro outfits, and the person holding the shopping bag may move their arms to hold it.`
+    : `- Keep each person's facial features, hairstyle, expression and position as in the original photo; change only the art style.`;
+  const bag = retro
+    ? `- A child in the photo holds the KARYMARKET shopping bag with the red bow or hugs it in their arms. If there is no child in the photo, any person in the photo holds or hugs it.`
+    : `- The KARYMARKET shopping bag with the red bow sits on the floor in front of the family, like a present.`;
   const text =
-`[크리스마스 카드 스튜디오 · ${st.n}]
+`[Christmas Card Studio - ${st.n}]
 
-첨부한 ${withSanta?'이미지 2장':'가족 사진'}으로 크리스마스 카드 이미지 1장을 만들어 주세요.
-· 첫 번째 이미지: 우리 가족 사진${withSanta?'\n· 두 번째 이미지: '+SHEET_IMG:''}
+${checkBlock(['family','board'])}
 
-■ 스타일: ${st.n}
-${st.d}
+TASK
+Turn my family photo into one Christmas card image and add KARY Santa, KARY Elf and the KARYMARKET shopping bag.
 
-■ 가족 그대로 지키기 (가장 중요)
-· 사진 속 가족은 모두 ${n}입니다. 사람을 더하거나 빼지 마세요.
-· 한 사람 한 사람의 얼굴 생김새, 헤어스타일, 표정, 서 있는 위치를 원본 사진처럼 유지하고, 그림체만 위 스타일로 바꿔 주세요.
-${withSanta
-  ? `${sheetRule('santa')}
-· 캐리 산타는 가족 옆에 함께 서서 축하하는 모습으로 넣어 주세요. ${CHAR_RULE} 그림체만 카드 스타일에 맞춰 주세요.`
-  : '· 가족 말고 다른 인물이나 캐릭터는 넣지 마세요.'}
+${st.spec}
 
-■ 카드에 쓸 글 (가장 중요)
-아래 「 」 안의 글을 한 글자도 바꾸지 말고 그대로 써 주세요. 맞춤법을 고치거나 문장을 더하거나 빼지 마세요. 「 」 기호는 쓰지 마세요.
-· 카드 맨 위 제목: 「${headline}」${msgPart}
-· 글씨는 크고 또박또박하게, 배경과 대비가 뚜렷하게 써 주세요. 위의 글 말고 다른 글자는 넣지 마세요.
+KEEP MY FAMILY AS THEY ARE (top priority)
+- There ${n===1?'is 1 person':`are ${n} people`} in the family photo. Do not add or remove anyone.
+${keep}
 
-■ 결과물
-· ${RATIO_TEXT[v.ratio]} 이미지 1장`;
-  const uploads = [{t:'가족 사진',d:'얼굴이 정면으로 잘 보이는 사진'}];
-  if (withSanta) uploads.push(SHEET_UPLOAD);
-  const allText = [`「${headline}」`, ...msgs].join('\n');
-  return {
-    uploads,
-    prompts:[{title:'ChatGPT에 붙여넣을 프롬프트', text}],
-    how:'image'
-  };
+CHARACTERS AND BAG
+- KARY Santa stands on one side of the family, celebrating, and KARY Elf waves from the other side.
+${bag}
+- Keep the shapes and colors of the characters and the bag as on the board, rendered in this card's mood.
+
+${boardBlock('all')}
+
+TEXT ON THE CARD (top priority)
+${TEXT_RULE}
+- Title: 「${headline}」${msgs.length ? `\n- Messages, one line each:\n${msgs.map(m=>'  「'+m+'」').join('\n')}` : ''}
+- Follow the lettering style in the MOOD SPEC, but keep every character large, clear and readable with strong contrast. No other text except the KARYMARKET logo on the bag.
+
+OUTPUT
+- One ${RATIO_EN[v.ratio]}.`;
+  return { uploads:[UP.family, UP.board], prompts:[{title:'ChatGPT에 붙여넣을 프롬프트', text}], how:'image' };
 }
 
 function buildFairy(){
   const v = state.values.fairy;
   const inside = v.place==='in';
-  const spotId = inside ? 'spotIn' : 'spotOut';
   const list = inside ? SPOTS_IN : SPOTS_OUT;
-  const spotKo = or(pick('fairy',spotId),'숨긴 곳');
-  const preset = list.find(s=>s.v===v[spotId]);
-  const spotEn = preset ? preset.en : 'into the hiding spot shown in the first frame';
-  const cast = v.cast;
-  const subj = {elf:'캐리 산타 요정이', santa:'캐리 산타가', both:'캐리 산타와 캐리 산타 요정이'}[cast];
-  const imgLines = `· 첫 번째 이미지: 선물을 숨긴 장소 사진 (배경)\n· 두 번째 이미지: ${SHEET_IMG}`;
-  const sizeLines = [];
-  if (cast!=='santa') sizeLines.push('· 캐리 산타 요정은 어른 무릎 높이 정도의 작은 크기로, 숨긴 곳 주변 물건과 비교해 자연스럽게 맞춰 주세요.');
-  if (cast!=='elf') sizeLines.push('· 캐리 산타는 실제 어른 키에 맞는 자연스러운 크기로 해 주세요.');
+  const spot = list.find(s=>s.v===(inside ? v.spotIn : v.spotOut)) || list[0];
+  const where = `${spot.en} ${inside ? 'in my home' : 'in the place shown in the photo'}`;
+  const elf = v.cast!=='santa';
+  const k = assetFor('fairy').key;
+  const who = elf ? 'KARY Elf' : 'KARY Santa';
   const step1 =
-`[메리캐리마스 요정 출몰 · 1단계 첫 장면 만들기]
+`[Merry Karymas Elf Sighting - Step 1: First Frame]
 
-첨부한 이미지 2장으로 세로 9:16 사진 1장을 만들어 주세요. 이 사진은 다음 단계에서 영상의 첫 장면으로 씁니다.
-${imgLines}
+${checkBlock(['place',k])}
 
-■ 장면
-${inside?'우리집 ':'사진 속 장소의 '}${spotKo}에 ${subj} 빨간색과 초록색으로 포장한 작은 크리스마스 선물을 막 숨기려는 순간입니다. 선물은 숨길 곳 바로 앞에 있고, 캐릭터는 몸을 낮추고 살금살금 움직이는 자세입니다.
+TASK
+Create one vertical 9:16 image. It will be used as the first frame of a video in the next step.
 
-■ 장소 그대로 지키기 (가장 중요)
-· 첫 번째 사진의 구조, 물건, 시점, 조명을 그대로 유지해 주세요. 새로운 물건이나 장식을 만들지 마세요.
-· 숨길 곳과 캐릭터가 화면 가운데에 오게 하고, 위아래에 여유 공간을 남겨 주세요.
+SCENE
+${who} is just about to hide the KARYMARKET shopping bag with the big red bow ${where}. ${who} is crouching low, holding the bag by its handle, tiptoeing and glancing around. The bag is right in front of the hiding spot.
+The bag stands upright with its front facing the camera, so the stacked KARYMARKET logo (with the bow over its first line, as on the board) is visible and not covered by the character.
 
-■ 캐릭터 그대로 지키기
-${sheetRule(cast)}
-· ${CHAR_RULE}
-${sizeLines.join('\n')}
-· 바닥이나 주변 물건에 자연스러운 그림자가 생기게 해 주세요.
+KEEP THE PLACE EXACTLY AS IT IS (top priority)
+- Keep the layout, objects, camera angle and lighting of the hiding-place photo. Do not add objects or decorations.
+- Put the hiding spot, the character and the bag in the center of the frame, with free space at the top and bottom.
 
-■ 결과물
-· 세로 9:16 비율 이미지 1장
-· 글자, 로고, 워터마크는 넣지 마세요.`;
+${boardBlock(elf ? 'elf' : 'santa', k)}${inside ? '\n\n'+shoesRule(elf ? 'elf' : 'santa') : ''}
 
-  const en = {
-    elf:{s:'The small Christmas elf', v:['tucks','turns','puts','its','tiptoes','leaves']},
-    santa:{s:'Santa', v:['tucks','turns','puts','his','tiptoes','leaves']},
-    both:{s:'Santa and the small Christmas elf', v:['tuck','turn','put','their','tiptoe','leave']}
-  }[cast];
+SIZE
+- ${elf ? (k==='real' ? 'KARY Elf is child-sized.' : 'KARY Elf is about as tall as an adult\'s knee.') : 'KARY Santa is adult height.'} The shopping bag is a real shopping-bag size.
+- Natural shadows on the floor and nearby objects.
+
+OUTPUT
+- One vertical 9:16 image.
+- No text, logos or watermarks other than the KARYMARKET logo on the bag.`;
+
+  const S = elf ? (k==='real' ? 'The elf' : 'The small Christmas elf') : 'Santa';
+  const s2 = elf ? 'the elf' : 'Santa';
+  const poss = elf ? 'its' : 'his';
   const step2 =
 `Vertical 9:16 video, 8 seconds (10 seconds if available). Use the uploaded image as the first frame.
-${en.s} quickly ${en.v[0]} the wrapped present ${spotEn}.
-Next, ${{elf:'the elf',santa:'Santa',both:'they'}[cast]} ${en.v[1]} toward the camera and ${en.v[2]} a finger to ${en.v[3]} lips in a playful "shh" gesture.
-Then ${{elf:'the elf',santa:'Santa',both:'they'}[cast]} ${en.v[4]} away${cast==='both'?' together':''} and ${en.v[5]} the frame completely.
-In the final 1-2 seconds, only the hidden present remains, partly visible.
-Keep the place and the character${cast==='both'?'s':''} exactly the same as in the first frame.
-Camera stays steady with a very slight, slow push-in.
-Small, gentle, natural movement. Soft, playful sound effects only, no speech.
-No extra characters, no text, no new decorations.`;
+Static, locked-off camera: no zoom, no pan, no camera movement at all.
 
-  const uploads = [{t:'숨긴 장소 사진',d:'세로로 찍고, 숨긴 곳이 화면 가운데 오게'}, SHEET_UPLOAD];
+ACTION
+${S} gently slides the white KARYMARKET shopping bag a short distance to its hiding spot ${spot.en}, keeping the bag upright.
+Next, ${s2} turns toward the camera and puts a finger to ${poss} lips in a playful "shh" gesture.
+Then ${s2} tiptoes away and leaves the frame completely.
+In the final 1-2 seconds, only the shopping bag remains in its hiding spot, with its red bow visible.
+
+SHOPPING BAG - IDENTICAL IN EVERY FRAME (top priority)
+- The bag is a rigid prop. It never rotates, tilts, folds, crumples, swings or changes shape, and its front with the lettering faces the camera the whole time.
+- The black stacked logo is fixed print on the bag: three lines "KARY" / "MARK" / "ET", with the red bow covering most of "KARY". In every frame it stays sharp and identical to the first frame - the same three lines, letters, font, size and position. Never add, repeat, blur, warp, flicker or rewrite any letters.
+- If part of the lettering is hidden by the hiding spot or the bow, the visible letters stay exactly as they are in the first frame.
+- No motion blur on the bag.
+- The red bow on the bag is a flat red paper cut-out charm: never change its shape, color or size, never turn it into a fabric ribbon, and keep it hanging from the bag handle in every frame.
+
+Keep the place and the character exactly the same as in the first frame.${inside ? '\nThe character stays without shoes (socks or stockings only) in every frame, as in the first frame.' : ''}
+Small, slow, gentle movement. Soft, playful sound effects only, no speech.
+No extra characters, no new text, no new decorations.`;
+
   return {
-    uploads,
+    uploads:[UP.place, UP[k]],
     prompts:[
       {title:'1단계 · ChatGPT에서 첫 장면 이미지 만들기', sub:'위 사진들을 첨부하고 붙여넣어요. 완성된 이미지는 길게 눌러 사진첩에 저장해 주세요.', text:step1},
-      {title:'2단계 · Google Flow에서 영상 만들기', sub:'아래 가이드를 따라 Flow에 1단계 이미지를 올리고 붙여넣어요. Flow에 맞춰 영어로 준비했어요.', text:step2}
+      {title:'2단계 · Google Flow에서 영상 만들기', sub:'아래 가이드를 따라 Flow에 1단계 이미지를 올리고 붙여넣어요.', text:step2}
     ],
     how:'video-flow',
     flow:true
@@ -724,7 +844,7 @@ const HOW = {
   image:[
     'ChatGPT 앱(또는 chatgpt.com)에서 새 채팅을 열어요.',
     '+ 버튼을 눌러 위 사진을 번호 순서대로 첨부해요.',
-    '복사한 프롬프트를 붙여넣고 보내요.',
+    '복사한 프롬프트를 붙여넣고 보내요. 사진이 빠졌다면 ChatGPT가 어떤 사진이 빠졌는지 알려줘요.',
     '결과가 아쉬우면 새 채팅을 열지 말고, 같은 채팅에서 바꾸고 싶은 점을 말해 고쳐 달라고 해 보세요. 무료 버전은 하루에 만들 수 있는 이미지 수가 적어요.'
   ],
   'video-flow':[
@@ -838,7 +958,7 @@ function toast(msg){
 }
 
 /* ---------- init ---------- */
-renderChars(); renderTags(); renderForm(); renderOut();
+renderTags(); renderChars(); renderForm(); renderOut();
 </script>
 </body>
 </html>
