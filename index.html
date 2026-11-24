@@ -134,6 +134,9 @@ input[type=text]:focus,textarea:focus{outline:none;border-color:var(--pine)}
 .uploads li::before{content:counter(up);font-family:var(--f-display);font-weight:700;width:26px;height:26px;border-radius:50%;background:var(--berry);color:var(--card);display:flex;align-items:center;justify-content:center;font-size:.85rem}
 .uploads small{display:block;color:var(--muted);font-size:.8rem}
 .pblock{display:flex;flex-direction:column;gap:10px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.open-app{font-family:var(--f-display);font-weight:700;font-size:.95rem;color:var(--pine);border:1.5px solid var(--pine);border-radius:99px;padding:9.5px 18px;text-decoration:none;white-space:nowrap;background:var(--card)}
+.open-app:focus-visible{outline:2px solid var(--berry);outline-offset:2px}
 .pblock-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
 .pblock-head>div{display:flex;flex-direction:column;gap:2px;min-width:0}
 .prompt{margin:0;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font-family:var(--f-body);font-size:.9rem;line-height:1.7;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--pine);border-radius:10px;padding:14px;max-height:24em;overflow:auto;user-select:text;-webkit-user-select:text}
@@ -844,7 +847,7 @@ const HOW = {
   image:[
     'ChatGPT 앱(또는 chatgpt.com)에서 새 채팅을 열어요.',
     '+ 버튼을 눌러 위 사진을 번호 순서대로 첨부해요.',
-    '복사한 프롬프트를 붙여넣고 보내요. 사진이 빠졌다면 ChatGPT가 어떤 사진이 빠졌는지 알려줘요.',
+    '복사한 프롬프트를 붙여넣고 보내요. ‘복사하고 ChatGPT 열기’를 누르면 복사와 이동이 한 번에 돼요. 사진이 빠졌다면 ChatGPT가 어떤 사진이 빠졌는지 알려줘요.',
     '결과가 아쉬우면 새 채팅을 열지 말고, 같은 채팅에서 바꾸고 싶은 점을 말해 고쳐 달라고 해 보세요. 무료 버전은 하루에 만들 수 있는 이미지 수가 적어요.'
   ],
   'video-flow':[
@@ -887,9 +890,14 @@ function renderOut(){
   let h = '';
   h += `<div class="pblock"><h3>이 순서대로 사진을 첨부해요</h3><ol class="uploads">${r.uploads.map(u=>`<li><div>${esc(u.t)}<small>${esc(u.d)}</small></div></li>`).join('')}</ol></div>`;
   r.prompts.forEach((p,i)=>{
+    const toFlow = state.concept==='fairy' && i===1;
+    const app = toFlow ? {name:'Google Flow', url:'https://flow.google'} : {name:'ChatGPT', url:'https://chatgpt.com/'};
     h += `<div class="pblock">
-      <div class="pblock-head"><div><h3>${esc(p.title)}</h3>${p.sub?`<p class="small muted">${esc(p.sub)}</p>`:''}</div>
-      <button type="button" class="copy" data-copy-prompt="${i}">프롬프트 복사</button></div>
+      <div class="sec-head"><h3>${esc(p.title)}</h3>${p.sub?`<p class="small muted">${esc(p.sub)}</p>`:''}</div>
+      <div class="actions">
+        <button type="button" class="copy" data-copy-prompt="${i}">프롬프트 복사</button>
+        <a class="open-app" href="${app.url}" target="_blank" rel="noopener" data-open-copy="${i}" data-app="${app.name}">복사하고 ${app.name} 열기 ↗</a>
+      </div>
       <pre class="prompt" id="prompt-${i}" tabindex="0" aria-label="${esc(p.title)}">${esc(p.text)}</pre>
     </div>`;
   });
@@ -914,6 +922,14 @@ function renderOut(){
 }
 
 $('#out').addEventListener('click', e=>{
+  const a = e.target.closest('a[data-open-copy]');
+  if (a && current){
+    // 링크 이동은 막지 않고, 이동하기 전에 프롬프트를 복사해요
+    const i = +a.dataset.openCopy;
+    copy(current.prompts[i].text, document.getElementById('prompt-'+i), `프롬프트를 복사했어요. ${a.dataset.app}에 붙여넣어 주세요.`);
+    track('open_app',{concept:state.concept, step:i+1, app:a.dataset.app});
+    return;
+  }
   const b = e.target.closest('button'); if (!b || !current) return;
   if (b.dataset.copyPrompt!==undefined){
     const i = +b.dataset.copyPrompt;
