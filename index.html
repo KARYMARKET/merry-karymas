@@ -168,7 +168,7 @@ footer{font-size:.8rem;color:var(--muted);display:flex;flex-direction:column;gap
   <header class="hero">
     <p class="eyebrow">KARYMARKET · CHRISTMAS 2026</p>
     <h1>메리캐리마스 스튜디오</h1>
-    <p class="lede">우리집 사진, 가족 사진에 캐리 산타를 초대해 보세요. 몇 가지만 고르면 ChatGPT에 그대로 붙여넣을 맞춤 프롬프트를 만들어 드려요.</p>
+    <p class="lede">우리집 사진, 가족 사진에 캐리산타와 엘피를 초대해 보세요. 몇 가지만 고르면 ChatGPT에 그대로 붙여넣을 맞춤 프롬프트를 만들어 드려요.</p>
     <ol class="flow">
       <li><b>1</b>만들 Scene 고르기</li>
       <li><b>2</b>Scene에 맞는 캐릭터 이미지 저장</li>
@@ -224,11 +224,11 @@ const CONFIG = {
   cardMsgMax: 20,       // 3번 카드 한마디 최대 글자 수
   cardMsgRows: 5,       // 3번 카드 한마디 최대 개수
   hashtags: ['#메리캐리마스', '#캐리산타', '#캐리마켓'],
-  // 캐리 산타와 캐리 산타 요정이 함께 들어간 캐릭터 이미지 한 장 (index.html과 같은 폴더에 올려 주세요)
+  // 캐리산타와 엘피가 함께 들어간 캐릭터 이미지 한 장 (index.html과 같은 폴더에 올려 주세요)
   // Scene별로 저장할 캐릭터 이미지. src가 비어 있으면 캐릭터 보드를 대신 보여줘요.
   assets: {
-    board: { name: '캐리마켓 캐릭터 보드', src: 'kary-character-board.jpg', desc: '캐리 산타, 캐리 산타 요정, KARYMARKET 쇼핑백이 한 장에 들어 있어요.' },
-    real:  { name: '캐리마켓 실사 캐릭터 보드', src: 'kary-real-board.jpg', desc: '실사 캐리 산타, 실사 캐리 산타 요정, KARYMARKET 쇼핑백이 한 장에 들어 있어요.' }
+    board: { name: '캐리마켓 캐릭터 보드', src: 'kary-character-board.png', desc: '캐리산타, 엘피, KARYMARKET 쇼핑백이 한 장에 들어 있어요.' },
+    real:  { name: '캐리마켓 실사 캐릭터 보드', src: 'kary-real-board.png', desc: '실사 캐리산타, 실사 엘피, KARYMARKET 쇼핑백이 한 장에 들어 있어요.' }
   },
   sceneAsset: { santa: 'real', letter: 'board', card: 'board', fairy: 'real' }
 };
@@ -249,18 +249,18 @@ const SPOTS_OUT = [
 const ROOMS = [{v:'거실',en:'living room'},{v:'아이 방',en:"child's room"},{v:'침실',en:'bedroom'},{v:'현관',en:'entryway'},{v:'주방',en:'kitchen'}];
 
 const CONCEPTS = [
-  {id:'santa', name:'캐리 산타 목격', kind:'이미지', lead:'우리집에 캐리 산타가 선물을 두고 가는 순간', formLead:'우리집 사진 한 장에 캐리 산타와 요정이 KARYMARKET 쇼핑백을 선물로 두고 가는 장면을 합성해요.'},
-  {id:'letter', name:'캐리 산타의 편지', kind:'이미지', lead:'부모님 마음을 산타의 엽서로', formLead:'부모님이 쓴 말을 캐리 산타가 아이에게 보낸 엽서처럼 만들어요. 짧을수록 글자가 정확하게 나와요.'},
-  {id:'card', name:'크리스마스 카드 스튜디오', kind:'이미지', lead:'가족 사진을 네 가지 스타일 카드로', formLead:'가족 사진을 고른 스타일의 크리스마스 카드로 바꾸고, 캐리 산타·요정·쇼핑백과 가족별 한마디를 담아요.'},
-  {id:'fairy', name:'메리캐리마스 요정 출몰', kind:'영상', lead:'선물 숨긴 곳에서 쉿! 하고 달아나는 요정', formLead:'ChatGPT로 KARYMARKET 쇼핑백을 숨기는 첫 장면 이미지를 만들고, Google Flow에서 그 이미지를 8~10초 영상으로 움직여요.'}
+  {id:'santa', name:'캐리산타 목격', kind:'이미지', lead:'우리집에 캐리산타가 선물을 두고 가는 순간', formLead:'우리집 사진 한 장에 캐리산타와 엘피가 KARYMARKET 쇼핑백을 선물로 두고 가는 장면을 합성해요.'},
+  {id:'letter', name:'캐리산타의 편지', kind:'이미지', lead:'부모님 마음을 캐리산타의 엽서로', formLead:'부모님이 쓴 말을 캐리산타가 아이에게 보낸 엽서처럼 만들어요. 짧을수록 글자가 정확하게 나와요.'},
+  {id:'card', name:'크리스마스 카드 스튜디오', kind:'이미지', lead:'가족 사진을 네 가지 스타일 카드로', formLead:'가족 사진을 고른 스타일의 크리스마스 카드로 바꾸고, 캐리산타·엘피·쇼핑백과 가족별 한마디를 담아요.'},
+  {id:'fairy', name:'메리캐리마스 요정 출몰', kind:'영상', lead:'선물 숨긴 곳에서 쉿! 하고 달아나는 엘피', formLead:'ChatGPT로 KARYMARKET 쇼핑백을 숨기는 첫 장면 이미지를 만들고, Google Flow에서 그 이미지를 8~10초 영상으로 움직여요.'}
 ];
 
 const FIELDS = {
   santa: [
-    {id:'room', label:'어느 공간인가요?', type:'chips', def:'거실', options:ROOMS, custom:{max:12, ph:'예) 다락방'}, help:'집 안이라 산타와 요정은 신발을 벗은 모습으로 나와요.'},
+    {id:'room', label:'어느 공간인가요?', type:'chips', def:'거실', options:ROOMS, custom:{max:12, ph:'예) 다락방'}, help:'집 안이라 캐리산타와 엘피는 신발을 벗은 모습으로 나와요.'},
     {id:'spot', label:'쇼핑백을 두는 자리', type:'text', max:20, def:'크리스마스트리 아래', ph:'예) 크리스마스트리 아래', suggest:['크리스마스트리 아래','소파 옆','침대 머리맡','창가','신발장 앞'], help:'찍은 사진 속에 실제로 보이는 자리를 적어 주세요.'},
     {id:'mood', label:'분위기', type:'chips', def:'night', options:[{v:'night',l:'한밤중 몰래'},{v:'dawn',l:'크리스마스 새벽'},{v:'asis',l:'사진 밝기 그대로'}]},
-    {id:'scene', label:'장면 연출', type:'chips', def:'witness', options:[{v:'witness',l:'몰래 찍힌 목격샷',hint:'아이가 몰래 찍은 듯한 사진이에요. 산타와 요정은 카메라를 눈치채지 못해요.'},{v:'shh',l:'쉿! 하는 요정',hint:'요정이 카메라를 돌아보며 쉿! 하고, 산타는 쇼핑백을 내려놓는 장면이에요.'}]},
+    {id:'scene', label:'장면 연출', type:'chips', def:'witness', options:[{v:'witness',l:'몰래 찍힌 목격샷',hint:'아이가 몰래 찍은 듯한 사진이에요. 캐리산타와 엘피는 카메라를 눈치채지 못해요.'},{v:'shh',l:'쉿! 하는 엘피',hint:'엘피가 카메라를 돌아보며 쉿! 하고, 캐리산타는 쇼핑백을 내려놓는 장면이에요.'}]},
     {id:'ratio', label:'이미지 비율', type:'chips', def:'4:5', options:RATIOS}
   ],
   letter: [
@@ -270,9 +270,9 @@ const FIELDS = {
       ph:'우리 아이에게 하고 싶은 말을 써 주세요.',
       append:['밥 잘 먹고 씩씩하게 지낸 거 다 알고 있단다.','올해도 착한 마음 고마워.','산타 할아버지가 늘 응원할게!'],
       help:'예시 문장이에요. 우리 아이에게 맞게 바꿔 주세요. '+CONFIG.letterMax+'자, '+CONFIG.letterMaxLines+'줄 이내로 쓰면 글자가 정확하게 나와요. 이모지는 빼 주세요.'},
-    {id:'from', label:'보내는 사람', type:'text', max:10, def:'캐리 산타가', ph:'예) 캐리 산타가'},
+    {id:'from', label:'보내는 사람', type:'text', max:10, def:'캐리산타가', ph:'예) 캐리산타가'},
     {id:'style', label:'엽서 스타일', type:'styles', def:'wood', options:[
-      {v:'wood',l:'A. 우드 엽서',d:'나무 엽서에 산타 마을 지도와 캐리 산타 우표',sw:['#E3C9A0','#8FA58A','#B4233A']},
+      {v:'wood',l:'A. 우드 엽서',d:'나무 엽서에 산타 마을 지도와 캐리산타 우표',sw:['#E3C9A0','#8FA58A','#B4233A']},
       {v:'mail',l:'B. 산타 우편 일러스트',d:'초록 물결 테두리의 손그림 우편 엽서',sw:['#2F6B4F','#F1E8DA','#D6A63A']}
     ]},
     {id:'ratio', label:'이미지 비율', type:'chips', def:'4:5', options:RATIOS.filter(r=>r.v!=='9:16'), help:'엽서가 가로형이라 세로로 긴 9:16에서는 글씨가 작아져요. 그래서 4:5와 1:1만 고를 수 있어요.'}
@@ -292,10 +292,10 @@ const FIELDS = {
     {id:'ratio', label:'이미지 비율', type:'chips', def:'4:5', options:RATIOS}
   ],
   fairy: [
-    {id:'place', label:'선물을 어디에 숨겼나요?', type:'chips', def:'in', options:[{v:'in',l:'집 안',hint:'집 안을 고르면 산타와 요정이 신발을 벗은 모습으로 나와요.'},{v:'out',l:'집 밖 (공원 등)'}]},
+    {id:'place', label:'선물을 어디에 숨겼나요?', type:'chips', def:'in', options:[{v:'in',l:'집 안',hint:'집 안을 고르면 캐릭터가 신발을 벗은 모습으로 나와요.'},{v:'out',l:'집 밖 (공원 등)'}]},
     {id:'spotIn', label:'숨긴 곳', type:'chips', def:'침대 밑', options:SPOTS_IN, showIf:v=>v.place==='in'},
     {id:'spotOut', label:'숨긴 곳', type:'chips', def:'벤치 아래', options:SPOTS_OUT, showIf:v=>v.place==='out'},
-    {id:'cast', label:'누가 나올까요?', type:'chips', def:'elf', options:[{v:'elf',l:'요정만'},{v:'santa',l:'산타만'}], help:'KARYMARKET 쇼핑백은 어느 쪽을 골라도 함께 나와요.'}
+    {id:'cast', label:'누가 나올까요?', type:'chips', def:'elf', options:[{v:'elf',l:'엘피만'},{v:'santa',l:'캐리산타만'}], help:'KARYMARKET 쇼핑백은 어느 쪽을 골라도 함께 나와요.'}
   ]
 };
 
@@ -497,7 +497,7 @@ form.addEventListener('click', e=>{
 /* ===== 프롬프트 (영문) ===== */
 const UP = {
   home:  {t:'우리집 사진', d:'선물을 둘 자리가 잘 보이게 찍은 사진', en:'a real photo of my home (a room)'},
-  board: {t:'캐리마켓 캐릭터 보드', d:'STEP 2에서 저장한 보드 이미지', en:'the KARYMARKET character board (KARY Santa, KARY Elf, a white KARYMARKET shopping bag and a red bow on plain backgrounds)'},
+  board: {t:'캐리마켓 캐릭터 보드', d:'STEP 2에서 저장한 보드 이미지', en:'the KARYMARKET character board (KARY SANTA, KARY ELFIE, a white KARYMARKET shopping bag and a red bow on plain backgrounds)'},
   real:  {t:'캐리마켓 실사 캐릭터 보드', d:'STEP 2에서 저장한 실사 보드 이미지', en:'the KARYMARKET photo character board (a real-looking Santa, a real-looking elf, a white KARYMARKET shopping bag and a red bow on plain backgrounds)'},
   family:{t:'가족 사진', d:'얼굴이 정면으로 잘 보이는 사진', en:'a real photo of my family'},
   place: {t:'숨긴 장소 사진', d:'세로로 찍고, 숨긴 곳이 화면 가운데 오게', en:'a real photo of the place where I hid the present'}
@@ -516,15 +516,15 @@ If all required images are attached, start right away without asking questions. 
 
 function boardBlock(who, kind){
   const use = {
-    all:'Include all three in the scene: KARY Santa (once), KARY Elf (once) and one KARYMARKET shopping bag with its red bow.',
-    elf:'Use only KARY Elf (once) and one KARYMARKET shopping bag with its red bow. Do not include KARY Santa.',
-    santa:'Use only KARY Santa (once) and one KARYMARKET shopping bag with its red bow. Do not include KARY Elf.'
+    all:'Include all three in the scene: KARY SANTA (once), KARY ELFIE (once) and one KARYMARKET shopping bag with its red bow.',
+    elf:'Use only KARY ELFIE (once) and one KARYMARKET shopping bag with its red bow. Do not include KARY SANTA.',
+    santa:'Use only KARY SANTA (once) and one KARYMARKET shopping bag with its red bow. Do not include KARY ELFIE.'
   }[who];
   const panels = kind==='real'
 ? `CHARACTER BOARD (photo version)
 The photo character board has four panels:
-- Top left: KARY Santa - a real-looking Santa with a full white beard, round glasses, a red velvet suit with white fur trim, a black belt with a gold buckle, white gloves and black boots.
-- Top right: KARY Elf - a real-looking child elf with pointed ears, a red-and-green elf hat with a small bell, a red velvet tunic with a pointed green collar, green puffed shorts, red-and-green striped stockings and curled green shoes.
+- Top left: KARY SANTA - a real-looking Santa with a full white beard, round glasses, a red velvet suit with white fur trim, a black belt with a gold buckle, white gloves and black boots.
+- Top right: KARY ELFIE - a real-looking child elf with pointed ears, a red-and-green elf hat with a small bell, a red velvet tunic with a pointed green collar, green puffed shorts, red-and-green striped stockings and curled green shoes.
 - Bottom left: the KARYMARKET shopping bag - a white paper bag printed with the black stacked KARYMARKET logo, white paper handles, and a big red bow-shaped paper charm hanging from the handle over the front.
 - Bottom right: the red bow paper charm on its own, as a shape reference.
 Rules:
@@ -533,14 +533,14 @@ Rules:
 - Match the board exactly: their faces, costumes, colors and proportions, and the shape and colors of the bag and the bow. Do not redesign them.
 - The things they hold on the board (Santa's sack, the elf's small toy) and the board backgrounds (trees, lights, walls) are not part of the characters. Leave them out.`
 : `CHARACTER BOARD
-The character board has four panels:
-- Top left: KARY Santa (white beard, red hat and suit, brown belt with a gold buckle), shown from the front, side and back.
-- Bottom left: KARY Elf (brown hair, pointed ears, red hat with a green band, green outfit, small translucent wings), shown from the front, side and back.
-- Top right: the KARYMARKET shopping bag - a white paper bag printed with the black stacked KARYMARKET logo, white paper handles, and a big red bow-shaped paper charm hanging from the handle over the front.
-- Bottom right: the red bow paper charm on its own, as a shape reference.
+The character board shows:
+- Top row: KARY SANTA in five poses (peeking out from behind a red door, standing front view, standing with a red sack, running with a sack, sitting on a brick chimney holding a present). White beard, round rosy face, red hat with white fur trim and a pompom, red suit with white fur trim, black belt with a gold buckle, dark brown mittens and black boots.
+- Bottom row: KARY ELFIE in five poses (waving, back view, holding a small glowing light, running with a present, smiling). Brown hair, pointed ears, red hat with white fur trim and a pompom, red jacket with a green pointed collar and gold buttons, black belt with a gold buckle, red-and-green striped stockings, and curled green shoes with small gold bells.
+- Right: the KARYMARKET shopping bag - a white paper bag printed with the black stacked KARYMARKET logo, white paper handles, and a big red bow-shaped paper charm hanging from the handle over the front.
 Rules:
 - ${use}
-- The front, side and back views are design references only. Draw each character only once, at an angle that suits the scene.
+- The poses are design references only. Draw each character only once, in a pose that suits the scene.
+- The props in the poses (the red door, sacks, chimney, glowing light and small presents) are not part of the characters. Leave them out.
 - Match the board exactly: the characters' faces, outfit colors, proportions and designs, and the shape and colors of the bag and the bow. Do not redesign them.`;
   return `${panels}
 - The bag front is a fixed printed design. Copy it exactly as it looks on the board; do not re-typeset, complete or "fix" the logo.
@@ -551,10 +551,10 @@ Rules:
 }
 
 function shoesRule(who){
-  const names = {all:'KARY Santa and KARY Elf', santa:'KARY Santa', elf:'KARY Elf'}[who];
+  const names = {all:'KARY SANTA and KARY ELFIE', santa:'KARY SANTA', elf:'KARY ELFIE'}[who];
   const lines = [];
-  if (who!=='elf') lines.push('- KARY Santa wears plain white socks instead of his boots.');
-  if (who!=='santa') lines.push('- KARY Elf wears only its stockings, without its shoes.');
+  if (who!=='elf') lines.push('- KARY SANTA wears plain white socks instead of his boots.');
+  if (who!=='santa') lines.push('- KARY ELFIE wears only its stockings, without its shoes.');
   return `SHOES OFF INDOORS
 - This is inside a Korean home, where people take their shoes off. ${names} must not wear any shoes or boots.
 ${lines.join('\n')}
@@ -572,7 +572,7 @@ function buildSanta(){
   const spot = (v.spot||'').trim() ? `"${v.spot.trim()}" (written in Korean)` : '[선물 둘 자리 입력 필요]';
   const scene = {
     witness:'Make it look like a secret photo my child snapped: Santa and the elf are seen from the side or back, with a slightly shaky phone-camera feel. Neither character notices the camera.',
-    shh:'KARY Elf turns toward the camera and puts a finger to its lips in a playful "shh" gesture, while KARY Santa is still setting the bag down.'
+    shh:'KARY ELFIE turns toward the camera and puts a finger to its lips in a playful "shh" gesture, while KARY SANTA is still setting the bag down.'
   }[v.scene];
   const mood = {
     night:'It is the middle of the night with the lights off; only soft, warm light from the Christmas tree or a lamp. Change only the lighting, not the room.',
@@ -581,18 +581,18 @@ function buildSanta(){
   }[v.mood];
   const k = assetFor('santa').key;
   const look = k==='real'
-    ? 'Keep KARY Santa and KARY Elf photorealistic, matching the photo\'s light direction, color and shadows so they look like they are really in the room.'
+    ? 'Keep KARY SANTA and KARY ELFIE photorealistic, matching the photo\'s light direction, color and shadows so they look like they are really in the room.'
     : 'Keep the characters in their original soft 3D illustrated style, but match the photo\'s light direction and shadows so they blend in.';
   const text =
-`[KARY Santa Sighting - Photo]
+`[KARY SANTA Sighting - Photo]
 
 ${checkBlock(['home',k])}
 
 TASK
-Create one photo by adding KARY Santa, KARY Elf and the KARYMARKET shopping bag to the home photo.
+Create one photo by adding KARY SANTA, KARY ELFIE and the KARYMARKET shopping bag to the home photo.
 
 SCENE
-In ${room} of my home, at the spot ${spot}, KARY Santa is quietly setting down the KARYMARKET shopping bag with the big red bow as a Christmas present. KARY Elf stands beside Santa, helping hold the bag and straightening the bow.
+In ${room} of my home, at the spot ${spot}, KARY SANTA is quietly setting down the KARYMARKET shopping bag with the big red bow as a Christmas present. KARY ELFIE stands beside Santa, helping hold the bag and straightening the bow.
 ${scene}
 ${mood}
 
@@ -607,7 +607,7 @@ ${shoesRule('all')}
 
 SIZE AND LOOK
 - ${look}
-- KARY Santa is adult height, KARY Elf is about Santa's waist height, and the shopping bag is a real shopping-bag size.
+- KARY SANTA is adult height, KARY ELFIE is about Santa's waist height, and the shopping bag is a real shopping-bag size.
 - Everything stands on the floor with natural shadows that match the room's lighting.
 
 OUTPUT
@@ -622,8 +622,8 @@ const POSTCARD = {
     spec:`MOOD SPEC - Natural Wood Postcard (follow strictly)
 - Medium: the back side of a real landscape postcard printed on light birch wood with visible wood grain, photographed from directly above on a white marble surface with a few small gold star confetti around it.
 - Composition: the postcard fills most of the frame width, slightly tilted, with marble visible around the edges.
-- Left half: at the top, a small hand-drawn map illustration of a snowy Santa village (little houses, pine trees, winding paths) inside an irregular white patch, with KARY Elf carrying the KARYMARKET shopping bag along one of the paths; below it, the letter written on dashed writing lines.
-- Right half: a postage stamp in the top right corner showing a small portrait of KARY Santa; a round postmark icon with wavy cancellation lines overlapping the stamp; the recipient line; a few empty dashed address lines; the signature at the bottom right.
+- Left half: at the top, a small hand-drawn map illustration of a snowy Santa village (little houses, pine trees, winding paths) inside an irregular white patch, with KARY ELFIE carrying the KARYMARKET shopping bag along one of the paths; below it, the letter written on dashed writing lines.
+- Right half: a postage stamp in the top right corner showing a small portrait of KARY SANTA; a round postmark icon with wavy cancellation lines overlapping the stamp; the recipient line; a few empty dashed address lines; the signature at the bottom right.
 - A thin vertical line divides the two halves.
 - Palette: muted red, sage green and navy on natural wood.
 - Lettering: the letter in neat handwritten print in muted red; the recipient line and signature in flowing handwriting in black ink.
@@ -636,9 +636,9 @@ const POSTCARD = {
     spec:`MOOD SPEC - Santa Mail Illustration (follow strictly)
 - Medium: a hand-painted gouache illustration postcard on cream paper with a matte, slightly textured finish, laid flat on a soft cream linen surface and shown from directly above.
 - Border: a Christmas-green scalloped border with white dots around the card; small gold stars and snow dots scattered on the card.
-- Layout: KARY Santa waving on the left side; KARY Elf holding the KARYMARKET shopping bag at the bottom right; in the center, two white paper label areas - a small one for the recipient line and a larger one for the letter and signature.
+- Layout: KARY SANTA waving on the left side; KARY ELFIE holding the KARYMARKET shopping bag at the bottom right; in the center, two white paper label areas - a small one for the recipient line and a larger one for the letter and signature.
 - Top right: a postage stamp showing the red bow charm, with a round postmark icon and wavy cancellation lines.
-- Draw KARY Santa, KARY Elf and the bag in the same flat gouache illustration style, keeping their board designs.
+- Draw KARY SANTA, KARY ELFIE and the bag in the same flat gouache illustration style, keeping their board designs.
 - Palette: cream, Christmas green, red, gold and soft brown.
 - Lettering: neat, large handwritten Korean in dark ink inside the white labels.
 - Avoid: photorealism, 3D rendering, dark backgrounds, decorations over the text.`,
@@ -652,12 +652,12 @@ function buildLetter(){
   const from = (v.from||'').trim() || '[보내는 사람]';
   const lines = (v.body||'').split('\n').map(x=>x.trim()).filter(Boolean);
   const text =
-`[KARY Santa's Letter - ${pc.name}]
+`[KARY SANTA's Letter - ${pc.name}]
 
 ${checkBlock(['board'])}
 
 TASK
-Using the character board, create one image of a Christmas postcard that KARY Santa sent from the North Pole to my child. It should feel like real Santa mail.
+Using the character board, create one image of a Christmas postcard that KARY SANTA sent from the North Pole to my child. It should feel like real Santa mail.
 
 ${pc.spec}
 
@@ -702,7 +702,7 @@ const CARD_STYLES = {
 - Look: faded 35mm film with slight grain and noise, a warm sepia color cast and soft studio lighting.
 - Setting: a studio backdrop with heavy patterned velvet curtains and antique props such as a rotary telephone, a porcelain vase and an upholstered chair.
 - Clothes: change everyone's outfits to 1980s retro clothes (denim jackets, patterned knit sweaters, collared shirts).
-- Characters: KARY Santa and KARY Elf stand with the family as soft, plush-like figures that keep their board designs, captured in the same film look (same grain, color cast and lighting).
+- Characters: KARY SANTA and KARY ELFIE stand with the family as soft, plush-like figures that keep their board designs, captured in the same film look (same grain, color cast and lighting).
 - Lettering: the title and messages handwritten in pen on the white border below the photo.
 - Avoid: a cartoon or illustration look, modern clothes, smartphones or other modern objects, crisp digital sharpness, HDR.`},
   vintage:{n:'Vintage', spec:`MOOD SPEC - Vintage (follow strictly)
@@ -743,7 +743,7 @@ function buildCard(){
 ${checkBlock(['family','board'])}
 
 TASK
-Turn my family photo into one Christmas card image and add KARY Santa, KARY Elf and the KARYMARKET shopping bag.
+Turn my family photo into one Christmas card image and add KARY SANTA, KARY ELFIE and the KARYMARKET shopping bag.
 
 ${st.spec}
 
@@ -752,7 +752,7 @@ KEEP MY FAMILY AS THEY ARE (top priority)
 ${keep}
 
 CHARACTERS AND BAG
-- KARY Santa stands on one side of the family, celebrating, and KARY Elf waves from the other side.
+- KARY SANTA stands on one side of the family, celebrating, and KARY ELFIE waves from the other side.
 ${bag}
 - Keep the shapes and colors of the characters and the bag as on the board, rendered in this card's mood.
 
@@ -776,7 +776,7 @@ function buildFairy(){
   const where = `${spot.en} ${inside ? 'in my home' : 'in the place shown in the photo'}`;
   const elf = v.cast!=='santa';
   const k = assetFor('fairy').key;
-  const who = elf ? 'KARY Elf' : 'KARY Santa';
+  const who = elf ? 'KARY ELFIE' : 'KARY SANTA';
   const step1 =
 `[Merry Karymas Elf Sighting - Step 1: First Frame]
 
@@ -796,7 +796,7 @@ KEEP THE PLACE EXACTLY AS IT IS (top priority)
 ${boardBlock(elf ? 'elf' : 'santa', k)}${inside ? '\n\n'+shoesRule(elf ? 'elf' : 'santa') : ''}
 
 SIZE
-- ${elf ? (k==='real' ? 'KARY Elf is child-sized.' : 'KARY Elf is about as tall as an adult\'s knee.') : 'KARY Santa is adult height.'} The shopping bag is a real shopping-bag size.
+- ${elf ? (k==='real' ? 'KARY ELFIE is child-sized.' : 'KARY ELFIE is about as tall as an adult\'s knee.') : 'KARY SANTA is adult height.'} The shopping bag is a real shopping-bag size.
 - Natural shadows on the floor and nearby objects.
 
 OUTPUT
