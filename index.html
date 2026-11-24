@@ -789,8 +789,8 @@ TASK
 Create one vertical 9:16 image. It will be used as the first frame of a video in the next step.
 
 SCENE
-${who} is just about to hide the KARYMARKET shopping bag with the big red bow ${where}. ${who} is crouching low, holding the bag by its handle, tiptoeing and glancing around. The bag is right in front of the hiding spot.
-The bag stands upright with its front facing the camera, so the stacked KARYMARKET logo (with the bow over its first line, as on the board) is visible and not covered by the character.
+${who} has just placed the KARYMARKET shopping bag with the big red bow in its hiding spot ${where} and is letting go of the handle, crouching low and glancing around.
+The bag is already in its final hiding place. It stands upright with its front facing the camera, so the stacked KARYMARKET logo (with the bow over its first line, as on the board) is visible and not covered by the character.
 
 KEEP THE PLACE EXACTLY AS IT IS (top priority)
 - Keep the layout, objects, camera angle and lighting of the hiding-place photo. Do not add objects or decorations.
@@ -810,17 +810,19 @@ OUTPUT
   const s2 = elf ? 'the elf' : 'Santa';
   const poss = elf ? 'its' : 'his';
   const step2 =
-`Vertical 9:16 video, 8 seconds (10 seconds if available). Use the uploaded image as the first frame.
+`Vertical 9:16 video, 8 seconds (10 seconds if available).
+This is a start-frame (image-to-video) generation: the first frame is the uploaded image exactly as it is. Do not redraw, reframe or crop it.
 Static, locked-off camera: no zoom, no pan, no camera movement at all.
 
 ACTION
-${S} gently slides the white KARYMARKET shopping bag a short distance to its hiding spot ${spot.en}, keeping the bag upright.
+The white KARYMARKET shopping bag is already in its hiding spot ${spot.en} and does not move at all during the video.
+First, ${s2} lets go of the bag handle and glances around.
 Next, ${s2} turns toward the camera and puts a finger to ${poss} lips in a playful "shh" gesture.
 Then ${s2} tiptoes away and leaves the frame completely.
 In the final 1-2 seconds, only the shopping bag remains in its hiding spot, with its red bow visible.
 
 SHOPPING BAG - IDENTICAL IN EVERY FRAME (top priority)
-- The bag is a rigid prop. It never rotates, tilts, folds, crumples, swings or changes shape, and its front with the lettering faces the camera the whole time.
+- The bag is a rigid prop that stays exactly where it is in the first frame. It never moves, rotates, tilts, folds, crumples, swings or changes shape, and its front with the lettering faces the camera the whole time.
 - The black stacked logo is fixed print on the bag: three lines "KARY" / "MARK" / "ET", with the red bow covering most of "KARY". In every frame it stays sharp and identical to the first frame - the same three lines, letters, font, size and position. Never add, repeat, blur, warp, flicker or rewrite any letters.
 - If part of the lettering is hidden by the hiding spot or the bow, the visible letters stay exactly as they are in the first frame.
 - No motion blur on the bag.
@@ -834,7 +836,7 @@ No extra characters, no new text, no new decorations.`;
     uploads:[UP.place, UP[k]],
     prompts:[
       {title:'1단계 · ChatGPT에서 첫 장면 이미지 만들기', sub:'위 사진들을 첨부하고 붙여넣어요. 완성된 이미지는 길게 눌러 사진첩에 저장해 주세요.', text:step1},
-      {title:'2단계 · Google Flow에서 영상 만들기', sub:'아래 가이드를 따라 Flow에 1단계 이미지를 올리고 붙여넣어요.', text:step2}
+      {title:'2단계 · Google Flow에서 영상 만들기', sub:'아래 가이드대로 1단계 이미지를 Flow의 ‘Frames’ 시작 장면(Add start frame)에 올리고 붙여넣어요.', text:step2}
     ],
     how:'video-flow',
     flow:true
@@ -853,31 +855,37 @@ const HOW = {
   'video-flow':[
     'ChatGPT에서 새 채팅을 열고 위 사진을 번호 순서대로 첨부한 뒤, 1단계 프롬프트를 붙여넣어요.',
     '만들어진 첫 장면 이미지를 길게 눌러 사진첩에 저장해요.',
-    'Google Flow에서 저장한 이미지를 올리고 2단계 프롬프트로 영상을 만들어요. 처음이라면 아래 가이드를 차례대로 따라 해 주세요.'
+    'Google Flow에서 저장한 이미지를 ‘Frames’의 시작 장면(Add start frame)에 올리고, 개수를 1로 맞춘 뒤 2단계 프롬프트로 영상을 만들어요. 처음이라면 아래 가이드를 차례대로 따라 해 주세요.'
   ]
 };
 
 const FLOW_GUIDE = [
   {h:'Flow 접속하고 가입하기', steps:[
-    '인스타그램 안에서 이 페이지를 보고 있다면, 오른쪽 위 ⋯ 메뉴에서 ‘외부 브라우저로 열기’를 눌러 Chrome이나 Safari로 옮겨 주세요. 인스타그램 안 화면에서는 구글 로그인이 막힐 수 있어요.',
-    '주소창에 flow.google 을 입력해 Google Flow에 들어가요.',
-    '로그인 버튼을 눌러 구글 계정으로 로그인해요. 계정이 없다면 같은 화면에서 ‘계정 만들기’로 먼저 가입해요. Flow는 만 18세 이상만 쓸 수 있어요.',
+    'PC나 휴대폰의 Chrome·Safari에서 flow.google 에 들어가요. 첫 장면을 그대로 고정하는 ‘Frames’ 기능은 웹 버전에서 쓸 수 있어요.',
+    '구글 계정으로 로그인해요. 계정이 없다면 같은 화면에서 ‘계정 만들기’로 먼저 가입해요. Flow는 만 18세 이상만 쓸 수 있어요.',
     '처음 들어가면 나오는 이용 약관과 안내에 동의해요.'
   ]},
-  {h:'첫 장면 이미지 올리기', steps:[
-    '‘New project(새 프로젝트)’를 눌러 새 작업을 시작해요.',
-    '프롬프트 입력창 옆의 이미지(+) 아이콘을 눌러, ChatGPT에서 저장한 1단계 이미지를 올려요. 이미지를 첫 장면으로 쓰는 메뉴(Frames to Video, 시작 프레임)가 보이면 그 칸에 올려 주세요.'
+  {h:'첫 장면 이미지 넣기 (가장 중요)', steps:[
+    '‘+ New project’(새 프로젝트)를 눌러 새 작업을 시작해요.',
+    '프롬프트 입력창의 모델 이름을 누르고 ‘Video’ → ‘Frames’를 골라요.',
+    '‘+ Add start frame’ 칸에 ChatGPT에서 저장한 1단계 이미지를 올려요. 이렇게 해야 영상이 그 이미지 그대로 시작돼요.',
+    '입력창의 ‘Add(+)’로 올리면 이미지가 ‘재료(Ingredients)’로 들어가요. 이 방식은 이미지를 참고만 해서 장면을 새로 그리기 때문에 첫 장면이 달라지고, 쇼핑백 글자와 리본이 바뀔 수 있어요. 꼭 ‘Add start frame’ 칸에 올려 주세요.'
   ]},
-  {h:'설정하고 영상 만들기', steps:[
-    '입력창의 설정에서 화면 비율을 9:16(세로)으로 바꿔요.',
-    '영상 길이는 8초로 골라요. 10초를 고를 수 있으면 10초도 좋아요.',
-    '한 번에 만들 영상 개수는 1개로 맞춰요. 개수만큼 크레딧이 차감돼요.',
-    '모델은 크레딧 표시가 10 안팎인 것을 골라요. 모델마다 필요한 크레딧이 화면에 표시돼요.',
-    'STEP 3의 2단계 프롬프트를 복사해 입력창에 붙여넣고, 만들기(Generate) 버튼을 눌러요. 영상이 완성될 때까지 잠시 기다려 주세요.'
+  {h:'설정하고 만들기', steps:[
+    'Orientation(화면 방향)은 세로(9:16)로 골라요.',
+    'Number of outputs(한 번에 만들 개수)는 1로 맞춰요. 2로 두면 영상이 2개 만들어지고 크레딧도 2배로 차감돼요.',
+    'Model(모델)은 Frames를 지원하는 Veo 3.1 Lite를 추천해요. 생성 버튼 근처에 필요한 크레딧이 표시돼요.',
+    '영상 길이는 8초로 골라요.',
+    'STEP 3의 2단계 프롬프트를 붙여넣고 Generate(만들기) 버튼을 눌러요. 결과는 프로젝트 안에 자동으로 저장돼요.'
+  ]},
+  {h:'Flow 앱으로 만들 때', steps:[
+    '앱은 생성 유형 기본값이 ‘Image’라서, 입력창 오른쪽 아래 버튼을 눌러 꼭 ‘Video’로 바꿔야 해요. 바꾸지 않으면 영상 대신 이미지만 만들어지고 크레딧이 차감돼요.',
+    '아이폰 앱은 1단계 이미지를 프로젝트에 올린 뒤, 그 이미지를 눌러 ‘Animate’를 고르고 프롬프트를 붙여넣어요.',
+    '앱에서 만든 영상의 첫 장면이 1단계 이미지와 다르면, 웹(flow.google)의 ‘Frames’ 방식으로 다시 만들어 주세요.'
   ]},
   {h:'저장하고 인스타그램에 올리기', steps:[
-    '완성된 영상을 눌러 다운로드(Download)를 누르면 MP4 파일로 저장돼요.',
-    '아이폰은 ‘파일’ 앱에 저장되니, 파일을 열고 공유 버튼 → ‘비디오 저장’을 눌러 사진첩으로 옮겨 주세요. 갤럭시는 갤러리의 다운로드 폴더에서 바로 찾을 수 있어요.',
+    '완성된 영상을 열어 다운로드(Download) 버튼으로 저장해요.',
+    '아이폰에서 ‘파일’ 앱에 저장됐다면, 파일을 열고 공유 버튼 → ‘비디오 저장’을 눌러 사진첩으로 옮겨 주세요. 갤럭시는 갤러리의 다운로드 폴더에서 찾을 수 있어요.',
     '인스타그램에서 + 버튼 → 릴스 → 저장한 영상을 고르고, 캡션에 해시태그를 붙여넣은 뒤 캐리마켓 계정을 태그해 공유해요.'
   ]}
 ];
@@ -905,10 +913,13 @@ function renderOut(){
   if (r.flow){
     let n = 0;
     h += `<div class="box flow-guide"><div class="sec-head"><h3>Google Flow 사용 가이드</h3><p class="small muted">Flow가 처음이어도 이 순서대로 따라 하면 돼요.</p></div>
-      <div class="credit"><b>무료로 만들 수 있어요</b><p>Google Flow는 매일 50크레딧을 무료로 줘요. 이 프롬프트로 만드는 영상은 10크레딧 안팎이라 무료 크레딧으로 충분히 만들 수 있어요.</p>
-        <ul><li>모델과 영상 길이에 따라 필요한 크레딧이 달라요. 만들기 전에 화면에 표시되는 크레딧을 확인해 주세요.</li>
+      <div class="credit"><b>무료로 만들 수 있어요</b><p>Google Flow는 매일 50크레딧을 무료로 줘요. 이 가이드대로 영상을 <b>1개</b>만 만들면 약 8~10크레딧이 들어서, 하루에 4~5개까지 만들 수 있어요.</p>
+        <ul><li>Veo 3.1 Lite 8초 영상은 10크레딧, Omni Flash 저화질(360p) 8~10초 영상은 8~10크레딧이에요. 고화질(720p)로 만들면 24~30크레딧이 들어요.</li>
+        <li>크레딧은 만든 개수만큼 차감돼요. ‘Number of outputs’가 2면 크레딧도 2배예요.</li>
+        <li>‘Image’ 상태로 만들면 영상이 아닌 이미지가 만들어지고 크레딧이 그대로 차감돼요. 꼭 ‘Video’로 바꿔 주세요.</li>
         <li>쓰지 않은 크레딧은 다음 날로 넘어가지 않아요.</li>
         <li>한국 시간 밤 11시부터 새벽 2시쯤에는 무료 사용자의 영상 만들기가 막힐 수 있어요. 이 시간을 피해 주세요.</li></ul></div>
+      <div class="warn"><b>만들기 전에 꼭 확인할 3가지</b> · ① 1단계 이미지는 <b>Video → Frames → ‘Add start frame’</b> 칸에 올리기 · ② Number of outputs: <b>1</b> · ③ Orientation: <b>세로(9:16)</b></div>
       ${FLOW_GUIDE.map(g=>{ const start = n+1; n += g.steps.length; return `<div class="fg"><h4>${esc(g.h)}</h4><ol class="how" start="${start}">${g.steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>`; }).join('')}
       <a class="ext" href="https://flow.google" target="_blank" rel="noopener">Google Flow 열기 (flow.google)</a>
       <p class="small muted">Flow 화면의 메뉴 이름은 업데이트에 따라 조금 다를 수 있어요.</p>
